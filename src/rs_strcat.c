@@ -21,11 +21,11 @@ rs_strcat(
   size_t len1 = strlen(in1);
   size_t len2 = strlen(in2);
   if ( len1 > SIZE_MAX - len2 - 1 ) { go_BYE(-1); }
-  size_t len = len1+len2+1; // +1 for nullc
+  size_t len = len1+len2+1U; // +1 for nullc
   out = malloc(len);
   if ( out == NULL ) { go_BYE(-1); }
   (void)memcpy(out, in1, len1);
-  (void)memcpy(out + len1, in2, len2 + 1);
+  (void)memcpy(out + len1, in2, len2 + 1U);
   *ptr_out = out;
 BYE:
   return status;

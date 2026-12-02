@@ -21,7 +21,7 @@ copy_file(
     const char *dir = dst; // we have been given directory not file
     const char *basename_src = strrchr(src, '/');
     basename_src = ( basename_src != NULL ) ? basename_src + 1 : src;
-    size_t len = strlen(dir) + strlen(basename_src) + 8;
+    size_t len = strlen(dir) + strlen(basename_src) + 8U;
     x_dst = malloc(len * sizeof(*x_dst));
     return_if_malloc_failed(x_dst);
     int nw = snprintf(x_dst, len, "%s/%s", dir, basename_src);

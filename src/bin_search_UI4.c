@@ -20,9 +20,9 @@ bin_search_UI4(
   uint32_t lb, ub, mid;
 
   if ( X == NULL ) {go_BYE(-1);}
-  if ( nX <= 0 ) {go_BYE(-1);}
+  if ( nX <= 0U ) {go_BYE(-1);}
   //-- Handle degenerate case
-  if ( nX == 1 ) { 
+  if ( nX == 1U ) { 
     if ( X[0] == key ) { 
       *ptr_pos = 0; 
       *ptr_found = true;
@@ -33,17 +33,17 @@ bin_search_UI4(
 
   lb = 0; ub = nX;
   for ( ; lb < ub ; ) {  // TODO P2 Confirm that this is not <=
-    mid = ( lb + ub )  / 2 ;
+    mid = ( lb + ub )  / 2U ;
     if ( X[mid] == key ) { 
       *ptr_pos = mid;
       *ptr_found = true;
       break;
     }
     else if ( key < X[mid] ) { /* reduce ub */
-      ub = mcr_min(ub - 1, mid);
+      ub = mcr_min(ub - 1U, mid);
     }
     else /* key > X[mid] */ { /* increase lb */
-      lb = mcr_max(lb + 1, mid);
+      lb = mcr_max(lb + 1U, mid);
     }
   }
 BYE:

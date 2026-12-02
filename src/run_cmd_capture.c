@@ -34,7 +34,7 @@ static char *read_entire_file(const char *path) {
     }
     size_t n = fread(buf + len, 1, cap - len, f);
     len += n;
-    if (n == 0) {
+    if (n == 0U) {
       if (feof(f))
         {break;}
       if (ferror(f)) {
@@ -44,7 +44,7 @@ static char *read_entire_file(const char *path) {
       }
     }
   }
-  char *nb = realloc(buf, len + 1);
+  char *nb = realloc(buf, len + 1U);
   if (nb)
     {buf = nb;}
   buf[len] = '\0';
@@ -93,7 +93,7 @@ int run_cmd_capture(const char *const cmd, int *status_out, char **str_out,
 
   /* Wrap the user command in a subshell so any trailing ';' or '&&' */
   /* in it is harmless, then redirect both streams to our temp files. */
-  size_t need = strlen(cmd) + strlen(out_tmpl) + strlen(err_tmpl) + 32;
+  size_t need = strlen(cmd) + strlen(out_tmpl) + strlen(err_tmpl) + 32U;
   char *full = malloc(need);
   if (!full) {
     unlink(out_tmpl);

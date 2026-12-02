@@ -71,10 +71,10 @@
 
 #define mcr_rs_munmap(X, nX)                                                   \
   {                                                                            \
-    if ((X == NULL) && (nX != 0)) {                                            \
+    if ((X == NULL) && (nX != 0U)) {                                           \
       WHEREAMI;                                                                \
     }                                                                          \
-    if ((X != NULL) && (nX == 0)) {                                            \
+    if ((X != NULL) && (nX == 0U)) {                                           \
       WHEREAMI;                                                                \
     }                                                                          \
     if (X != NULL) {                                                           \

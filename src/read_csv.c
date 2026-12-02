@@ -37,7 +37,7 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
   char *buf = NULL;
   if (widths != NULL) {
     for (uint32_t i = 0; i < ncols; i++) {
-      size_t w = 2 * (size_t)widths[i];
+      size_t w = 2U * (size_t)widths[i];
       if (bufsz < w) {
         bufsz = w;
       }
@@ -47,11 +47,11 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
   // START: Check input arguments
   // Provide either infile or in_X, in_nX but not both
   if (infile == NULL) {
-    if ((in_X == NULL) || (in_nX == 0)) {
+    if ((in_X == NULL) || (in_nX == 0U)) {
       go_BYE(-1);
     }
   } else {
-    if ((in_X != NULL) || (in_nX != 0)) {
+    if ((in_X != NULL) || (in_nX != 0U)) {
       go_BYE(-1);
     }
   }
@@ -84,13 +84,13 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
     go_BYE(-1);
   }
 
-  if (strlen(str_fld_sep) != 1) {
+  if (strlen(str_fld_sep) != 1U) {
     go_BYE(-1);
   }
-  if (strlen(str_fld_delim) != 1) {
+  if (strlen(str_fld_delim) != 1U) {
     go_BYE(-1);
   }
-  if (strlen(str_rec_sep) != 1) {
+  if (strlen(str_rec_sep) != 1U) {
     go_BYE(-1);
   }
   // STOP : Check input arguments
@@ -111,8 +111,8 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
     bool found_eoln = false;
     for (uint64_t i = 0; i < nX; i++) {
       if (X[i] == '\n') {
-        X += i + 1;
-        nX -= i + 1;
+        X += i + 1U;
+        nX -= i + 1U;
         found_eoln = true;
         break;
       }
@@ -122,18 +122,18 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
     }
   }
   // allocate buffer for a single cell value
-  buf = malloc(bufsz + 1);
+  buf = malloc(bufsz + 1U);
   return_if_malloc_failed(buf);
-  (void)memset(buf, 0, bufsz + 1);
+  (void)memset(buf, 0, bufsz + 1U);
   for (uint32_t i = 0; i < nrows; i++) {
     for (uint32_t j = 0; j < ncols; j++) {
       if (xidx >= nX) {
         go_BYE(-1);
       }
       char c = X[xidx];
-      (void)memset(buf, 0, bufsz + 1); //  TODO P3 Delete once tested
+      (void)memset(buf, 0, bufsz + 1U); //  TODO P3 Delete once tested
       char terminator;
-      if (j == (ncols - 1)) {
+      if (j == (ncols - 1U)) {
         terminator = rec_sep;
       } else {
         terminator = fld_sep;
@@ -218,11 +218,11 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
       // determine if we have a null value with us
       bool is_null;
       for (;;) {
-        if (strlen(buf) == 0) {
+        if (strlen(buf) == 0U) {
           is_null = true;
           break;
         }
-        if ((strlen(buf) == 2) &&
+        if ((strlen(buf) == 2U) &&
             ((strncmp(buf, "\\N", 2) == 0) || (strncmp(buf, "NA", 2) == 0))) {
           is_null = true;
           break;
@@ -417,10 +417,10 @@ int read_csv(const char *const infile, char *in_X, size_t in_nX,
           go_BYE(-1);
         }
         uint32_t width = widths[j];
-        if (width < 1) {
+        if (width < 1U) {
           go_BYE(-1);
         }
-        if (width < strlen(buf) + 1) {
+        if (width < strlen(buf) + 1U) {
           (void)printf("Cell [%s] too large. Len <= %u\n", buf, width);
           go_BYE(-1);
         }

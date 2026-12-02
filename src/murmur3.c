@@ -95,7 +95,7 @@ void MurmurHash3_x86_32 ( const void * key, int len,
     
     h1 ^= k1;
     h1 = ROTL32(h1,13); 
-    h1 = h1*5+0xe6546b64;
+    h1 = h1*5U+0xe6546b64;
   }
 
   //----------
@@ -159,19 +159,19 @@ void MurmurHash3_x86_128 ( const void * key, const int len,
 
     k1 *= c1; k1  = ROTL32(k1,15); k1 *= c2; h1 ^= k1;
 
-    h1 = ROTL32(h1,19); h1 += h2; h1 = h1*5+0x561ccd1b;
+    h1 = ROTL32(h1,19); h1 += h2; h1 = h1*5U+0x561ccd1b;
 
     k2 *= c2; k2  = ROTL32(k2,16); k2 *= c3; h2 ^= k2;
 
-    h2 = ROTL32(h2,17); h2 += h3; h2 = h2*5+0x0bcaa747;
+    h2 = ROTL32(h2,17); h2 += h3; h2 = h2*5U+0x0bcaa747;
 
     k3 *= c3; k3  = ROTL32(k3,17); k3 *= c4; h3 ^= k3;
 
-    h3 = ROTL32(h3,15); h3 += h4; h3 = h3*5+0x96cd1c35;
+    h3 = ROTL32(h3,15); h3 += h4; h3 = h3*5U+0x96cd1c35;
 
     k4 *= c4; k4  = ROTL32(k4,18); k4 *= c1; h4 ^= k4;
 
-    h4 = ROTL32(h4,13); h4 += h1; h4 = h4*5+0x32ac3b17;
+    h4 = ROTL32(h4,13); h4 += h1; h4 = h4*5U+0x32ac3b17;
   }
 
   //----------
@@ -274,11 +274,11 @@ void MurmurHash3_x64_128 ( const void * key, const int len,
 
     k1 *= c1; k1  = ROTL64(k1,31); k1 *= c2; h1 ^= k1;
 
-    h1 = ROTL64(h1,27); h1 += h2; h1 = h1*5+0x52dce729;
+    h1 = ROTL64(h1,27); h1 += h2; h1 = h1*5U+0x52dce729;
 
     k2 *= c2; k2  = ROTL64(k2,33); k2 *= c1; h2 ^= k2;
 
-    h2 = ROTL64(h2,31); h2 += h1; h2 = h2*5+0x38495ab5;
+    h2 = ROTL64(h2,31); h2 += h1; h2 = h2*5U+0x38495ab5;
   }
 
   //----------

@@ -21,7 +21,7 @@ sql_quote(
       num_sq++;
     }
   }
-  size_t out_len = in_len + num_sq + 1; 
+  size_t out_len = in_len + num_sq + 1U; 
   out_str = malloc(out_len * sizeof(char));
   (void)memset(out_str, 0, out_len);
   

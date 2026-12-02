@@ -20,7 +20,7 @@ mk_single_quoted(
   }
   size_t n = strlen(str);
   // Worst case: every character is a quote, which becomes 4 chars.
-  char *out = malloc(4 * n + 3);
+  char *out = malloc(4U * n + 3U);
   return_if_malloc_failed(out);
   char *optr = out;
   *optr++ = '\'';

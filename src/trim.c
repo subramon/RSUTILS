@@ -37,7 +37,7 @@ trim(
   //---------------------------------------
   if ( ( !isspace(inbuf[0]) ) && ( !isspace(inbuf[len-1]) ) ) {
     // simple case of no trimming needed
-    (void)memcpy(outbuf, inbuf, (size_t)len + 1);
+    (void)memcpy(outbuf, inbuf, (size_t)len + 1U);
     return status;
   }
   //---------------------------------------

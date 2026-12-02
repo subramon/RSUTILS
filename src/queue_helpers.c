@@ -75,7 +75,7 @@ wait_for_spot(
     uint64_t t2 = get_time_usec();
     *ptr_t_sleep += (t2-t1);
     l_t_sleep += (t2-t1);
-    if ( ( max_t_sleep > 0 ) && ( l_t_sleep > max_t_sleep ) ) { break; }
+    if ( ( max_t_sleep > 0U ) && ( l_t_sleep > max_t_sleep ) ) { break; }
   }
 }
 
@@ -115,7 +115,7 @@ get_free_spot(
 {
   uint64_t l_t_sleep = 0;
   if ( q_loc == NULL ) { return -1; }
-  if ( nQ == 0 ) { return -1; }
+  if ( nQ == 0U ) { return -1; }
   if ( expected == desired ) { return -1; }
   bool found = false;
   int qidx = -1;
@@ -139,7 +139,7 @@ get_free_spot(
     uint64_t t2 = get_time_usec();
     *ptr_t_sleep += (t2-t1);
     l_t_sleep += (t2-t1);
-    if ( ( max_t_sleep > 0 ) && ( l_t_sleep > max_t_sleep ) ) { break; }
+    if ( ( max_t_sleep > 0U ) && ( l_t_sleep > max_t_sleep ) ) { break; }
   }
   return qidx;
 }
@@ -170,7 +170,7 @@ acquire_lock(
       struct timespec  tmspec = { .tv_sec = 0, .tv_nsec = 1000000 };
       nanosleep(&tmspec, NULL);
       uint64_t t2 = get_time_usec();
-      t_sleep += (t2-t1) / 1000; 
+      t_sleep += (t2-t1) / 1000U; 
       if ( ( max_wait_msec > 0 ) && ( t_sleep > (uint64_t)max_wait_msec ) ) {
         *ptr_lock_got = false;
         break;
@@ -224,7 +224,7 @@ acquire_lock64(
       struct timespec  tmspec = { .tv_sec = 0, .tv_nsec = 1000000 };
       nanosleep(&tmspec, NULL);
       uint64_t t2 = get_time_usec();
-      t_sleep += (t2-t1) / 1000; 
+      t_sleep += (t2-t1) / 1000U; 
       if ( ( max_wait_msec > 0 ) && ( t_sleep > (uint64_t)max_wait_msec ) ) {
         *ptr_lock_got = false;
         break;
@@ -269,13 +269,13 @@ lock64(
   for ( ; ; ) { 
     __atomic_load(ptr_lock, &l_lock, 0);
     expected = l_lock;
-    if ( (l_lock & 0x1) == 1 ) { // odd number => locked
+    if ( (l_lock & 0x1U) == 1 ) { // odd number => locked
       struct timespec  tmspec = { .tv_sec = 0, .tv_nsec = 1000000 };
       nanosleep(&tmspec, NULL);
       continue;
     }
     // even number => free
-    desired = expected + 1;
+    desired = expected + 1U;
     bool rslt = __atomic_compare_exchange(
         ptr_lock, &expected, &desired, false, 
         __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
@@ -295,9 +295,9 @@ unlock64(
   uint64_t l_lock, desired, expected;
 
   __atomic_load(ptr_lock, &l_lock, 0);
-  if ( (l_lock & 0x1) != 1 ) { go_BYE(-1); }
+  if ( (l_lock & 0x1U) != 1 ) { go_BYE(-1); }
   expected = l_lock;
-  desired = expected + 1; 
+  desired = expected + 1U; 
   bool rslt = __atomic_compare_exchange(
         ptr_lock, &expected, &desired, false, 
         __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);

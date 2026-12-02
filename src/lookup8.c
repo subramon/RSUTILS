@@ -98,7 +98,7 @@ hash(
   c = 0x9e3779b97f4a7c13LL; /* the golden ratio; an arbitrary value */
 
   /*---------------------------------------- handle most of the key */
-  while (len >= 24)
+  while (len >= 24U)
   {
     a += (k[0]        +((ub8)k[ 1]<< 8)+((ub8)k[ 2]<<16)+((ub8)k[ 3]<<24)
      +((ub8)k[4 ]<<32)+((ub8)k[ 5]<<40)+((ub8)k[ 6]<<48)+((ub8)k[ 7]<<56));
@@ -107,7 +107,7 @@ hash(
     c += (k[16]       +((ub8)k[17]<< 8)+((ub8)k[18]<<16)+((ub8)k[19]<<24)
      +((ub8)k[20]<<32)+((ub8)k[21]<<40)+((ub8)k[22]<<48)+((ub8)k[23]<<56));
     mix64(a,b,c);
-    k += 24; len -= 24;
+    k += 24; len -= 24U;
   }
 
   /*------------------------------------- handle the last 23 bytes */
@@ -191,13 +191,13 @@ hash2(
   c = 0x9e3779b97f4a7c13LL; /* the golden ratio; an arbitrary value */
 
   /*---------------------------------------- handle most of the key */
-  while (len >= 3)
+  while (len >= 3U)
   {
     a += k[0];
     b += k[1];
     c += k[2];
     mix64(a,b,c);
-    k += 3; len -= 3;
+    k += 3; len -= 3U;
   }
 
   /*-------------------------------------- handle the last 2 ub8's */
@@ -239,9 +239,9 @@ hash3(
   c = 0x9e3779b97f4a7c13LL; /* the golden ratio; an arbitrary value */
 
   /*---------------------------------------- handle most of the key */
-  if (((size_t)k)&7)
+  if (((size_t)k)&7U)
   {
-    while (len >= 24)
+    while (len >= 24U)
     {
       a += (k[0]        +((ub8)k[ 1]<< 8)+((ub8)k[ 2]<<16)+((ub8)k[ 3]<<24)
        +((ub8)k[4 ]<<32)+((ub8)k[ 5]<<40)+((ub8)k[ 6]<<48)+((ub8)k[ 7]<<56));
@@ -250,18 +250,18 @@ hash3(
       c += (k[16]       +((ub8)k[17]<< 8)+((ub8)k[18]<<16)+((ub8)k[19]<<24)
        +((ub8)k[20]<<32)+((ub8)k[21]<<40)+((ub8)k[22]<<48)+((ub8)k[23]<<56));
       mix64(a,b,c);
-      k += 24; len -= 24;
+      k += 24; len -= 24U;
     }
   }
   else
   {
-    while (len >= 24)    /* aligned */
+    while (len >= 24U)    /* aligned */
     {
       a += *(ub8 *)(k+0);
       b += *(ub8 *)(k+8);
       c += *(ub8 *)(k+16);
       mix64(a,b,c);
-      k += 24; len -= 24;
+      k += 24; len -= 24U;
     }
   }
 

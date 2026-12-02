@@ -18,8 +18,8 @@ WriteMemoryCallback(
   size_t bytes_to_write = size * nmemb;
   curl_userdata_t *U = (curl_userdata_t *)userp;
 
-  if ( U->size == 0 ) { 
-    if ( U->offset != 0 ) { WHEREAMI; return 0; }
+  if ( U->size == 0U ) { 
+    if ( U->offset != 0U ) { WHEREAMI; return 0; }
     U->size = 1024; // some initial starting point 
     U->base = malloc(U->size);
     (void)memset(U->base, 0, U->size);

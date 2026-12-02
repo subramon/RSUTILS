@@ -30,7 +30,7 @@ mk_file(
   char *full_name = NULL;
 
   if ( filename == NULL ) { go_BYE(-1); }
-  if ( filesize <= 0 ) { go_BYE(-1); }
+  if ( filesize <= 0U ) { go_BYE(-1); }
 
   /* Check that directory is accessible */
   if ( dir != NULL ) { 
@@ -49,7 +49,7 @@ mk_file(
    */
   // create fully qualified file name 
   if ( dir != NULL ) {
-    size_t len = strlen(filename) + strlen(dir) + 4;
+    size_t len = strlen(filename) + strlen(dir) + 4U;
     full_name = malloc(len); return_if_malloc_failed(full_name);
     int nw = snprintf(full_name, len, "%s/%s", dir, filename);
     if ( ( nw < 0 ) || ( (size_t)nw >= len ) ) { go_BYE(-1); }

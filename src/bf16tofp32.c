@@ -10,9 +10,9 @@ bf16tofp32(
 {
   float fval = 0;
   uint32_t ui32 = 0;
-  uint32_t sign = inval & 0x8000; sign = sign >> 15;
-  uint32_t frac = inval & 0x007F; frac = frac << 16;
-  uint32_t exp  = inval & 0x7F80; exp  = exp  >> 7;
+  uint32_t sign = inval & 0x8000U; sign = sign >> 15;
+  uint32_t frac = inval & 0x007FU; frac = frac << 16;
+  uint32_t exp  = inval & 0x7F80U; exp  = exp  >> 7;
   /*
   int exponent = ( inval & 7600 ) ;
   printf("exponent = %d \n", exponent);

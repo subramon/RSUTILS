@@ -52,7 +52,7 @@ rmtree(
 
     free_if_non_null(full_path);
     // determinate a full path of an entry
-    size_t full_path_len = path_len + strlen(entry->d_name) + 4;
+    size_t full_path_len = path_len + strlen(entry->d_name) + 4U;
     full_path = calloc(full_path_len, sizeof(*full_path));
     if ( full_path == NULL ) { go_BYE(-1); }
     int nw = snprintf(full_path, full_path_len, "%s/%s", path, entry->d_name);

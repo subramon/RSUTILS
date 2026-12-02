@@ -20,7 +20,7 @@ isfile_in_dir (
   if ( ( file_name == NULL ) || ( *file_name == '\0' ) ) { return false; }
   if ( (  dir_name == NULL ) || ( *dir_name == '\0' ) ) { return false; }
   if ( !isdir(dir_name) ) { return false; }
-  size_t len = strlen(file_name) + strlen(dir_name) + 32;
+  size_t len = strlen(file_name) + strlen(dir_name) + 32U;
   buf = malloc(len);
   if ( buf == NULL ) { return false; }
   int nw = snprintf(buf, len, "%s/%s", dir_name, file_name);

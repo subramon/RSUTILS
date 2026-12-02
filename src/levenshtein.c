@@ -29,7 +29,7 @@ levenshtein_distance(
   // The matrix size is (s2len+1) x (s1len+1)
   // Variable Length Arrays (VLAs) are used here, which are standard in C99.
   // For older C standards, dynamic memory allocation (malloc) would be needed.
-  int matrix[s2len + 1][s1len + 1];
+  int matrix[s2len + 1U][s1len + 1U];
 
   // Initialize the first row and column
   // Distance from empty string to s1 prefix (deletion costs)
@@ -46,16 +46,16 @@ levenshtein_distance(
   for (unsigned int i = 1; i <= s2len; i++) {
     for (unsigned int j = 1; j <= s1len; j++) {
       // If characters are the same, the cost is 0 (no operation needed)
-      int cost = (s2[i - 1] == s1[j - 1]) ? 0 : 1;
+      int cost = (s2[i - 1U] == s1[j - 1U]) ? 0 : 1;
 
       // Calculate the minimum cost:
       // 1. Deletion from s1 (matrix[i][j-1] + 1)
       // 2. Insertion into s1 (matrix[i-1][j] + 1)
       // 3. Substitution (matrix[i-1][j-1] + cost)
       matrix[i][j] = min_of_three(
-          matrix[i - 1][j] + 1,      // Deletion
-          matrix[i][j - 1] + 1,      // Insertion
-          matrix[i - 1][j - 1] + cost // Substitution
+          matrix[i - 1U][j] + 1,      // Deletion
+          matrix[i][j - 1U] + 1,      // Insertion
+          matrix[i - 1U][j - 1U] + cost // Substitution
           );
     }
   }

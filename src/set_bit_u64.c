@@ -15,8 +15,8 @@ set_bit_u64(
 {
   int status = 0;
   uint64_t widx = i >> 6; // word index 
-  uint64_t bidx = i & 0x3F; // bit index 
-  if ( ( (  val != 0 ) && ( val != 1 ) ) ) { go_BYE(-1); }
+  uint64_t bidx = i & 0x3FU; // bit index 
+  if ( ( (  val != 0U ) && ( val != 1U ) ) ) { go_BYE(-1); }
   // clear the ith bit
   uint64_t mask = 1;
   mask = ~(mask << bidx);

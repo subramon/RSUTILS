@@ -12,10 +12,10 @@ num_lines(
   int nl = 0;
   char *X = NULL; size_t nX = 0;
   if ( infile == NULL ) { 
-    if ( ( in_X == NULL ) || ( in_nX == 0 ) ) { go_BYE(-1); }
+    if ( ( in_X == NULL ) || ( in_nX == 0U ) ) { go_BYE(-1); }
   }
   else {
-    if ( ( in_X != NULL ) || ( in_nX != 0 ) ) { go_BYE(-1); }
+    if ( ( in_X != NULL ) || ( in_nX != 0U ) ) { go_BYE(-1); }
   }
   if ( in_X != NULL ) { 
     X = in_X;

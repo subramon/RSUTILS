@@ -75,8 +75,8 @@ line_finder(
 {
   int status = 0;
   if ( X == NULL ) { go_BYE(-1); } 
-  if ( nX == 0 ) { go_BYE(-1); } 
-  if ( ncols == 0 ) { go_BYE(-1); } 
+  if ( nX == 0U ) { go_BYE(-1); } 
+  if ( ncols == 0U ) { go_BYE(-1); } 
   uint32_t col_idx = 0;
   uint32_t start_idx, stop_idx;
   char dquote = '"';
@@ -91,15 +91,15 @@ line_finder(
     char c = X[idx];
     switch ( state ) {
       case S0 : 
-        if ( ( col_idx == ncols-1) && ( c == rec_sep ) ) {
+        if ( ( col_idx == ncols-1U) && ( c == rec_sep ) ) {
 #ifdef PRINT_CELLS
           printf("Identified %dth cell = []\n", col_idx);
 #endif
-          *ptr_eoln_idx = (uint32_t)(idx+1); // +1 because ub is exclusive
+          *ptr_eoln_idx = (uint32_t)(idx+1U); // +1 because ub is exclusive
           eoln_found = true;
           break;
         }
-        if ( ( col_idx <  ncols-1) && ( c == fld_sep ) ) {
+        if ( ( col_idx <  ncols-1U) && ( c == fld_sep ) ) {
           if ( to_write(cells, is_load, col_idx) ) {
             cells[col_idx][0] = '\0';
           }
@@ -112,15 +112,15 @@ line_finder(
         if ( c == dquote ) {
           state = S1;
           num_bslash = 0;
-          start_idx = (uint32_t)(idx+1); //+1 skips over dquote
+          start_idx = (uint32_t)(idx+1U); //+1 skips over dquote
         }
         else if ( c == bslash ) {
           bool null_cell = false;
           // START: Logic to handle \N as being a null value 
 
-          if ( idx+2 < nX ) {
-            if ( X[idx+1] == 'N' ) {
-              if ( ( X[idx+2] == fld_sep ) || ( X[idx+2] == rec_sep ) ) {
+          if ( idx+2U < nX ) {
+            if ( X[idx+1U] == 'N' ) {
+              if ( ( X[idx+2U] == fld_sep ) || ( X[idx+2U] == rec_sep ) ) {
                 null_cell = true;
               }
             }
@@ -173,7 +173,7 @@ line_finder(
               cBYE(status);
             }
             if ( ( col_idx == ncols) && ( c == rec_sep ) ) {
-              *ptr_eoln_idx = (uint32_t)(idx+1); // +1 because ub is exclusive
+              *ptr_eoln_idx = (uint32_t)(idx+1U); // +1 because ub is exclusive
               eoln_found = true;
               break;
             }
@@ -185,7 +185,7 @@ line_finder(
             if ( ( col_idx <  ncols) && ( c != fld_sep ) ) { go_BYE(-1); }
             if ( ( col_idx == ncols) && ( c != rec_sep ) ) { go_BYE(-1); }
             if ( ( col_idx == ncols) && ( c == rec_sep ) ) {
-              *ptr_eoln_idx = (uint32_t)(idx+1); // +1 because ub is exclusive
+              *ptr_eoln_idx = (uint32_t)(idx+1U); // +1 because ub is exclusive
               eoln_found = true;
               break;
             }
@@ -201,14 +201,14 @@ line_finder(
           go_BYE(-1);
         }
         else if ( 
-            ( ( col_idx <  ncols-1) && ( c == fld_sep ) ) || 
-            ( ( col_idx == ncols-1) && ( c == rec_sep ) ) ) {
+            ( ( col_idx <  ncols-1U) && ( c == fld_sep ) ) || 
+            ( ( col_idx == ncols-1U) && ( c == rec_sep ) ) ) {
           stop_idx = (uint32_t)idx;
           if ( max_width != NULL ) { 
             uint32_t width = stop_idx - start_idx;
             if ( col_idx >= ncols ) { go_BYE(-1); }
             if ( ( width > max_width[col_idx] ) && 
-                ( max_width[col_idx] > 0 ) ) {
+                ( max_width[col_idx] > 0U ) ) {
               go_BYE(-1); 
             }
           }
@@ -224,7 +224,7 @@ line_finder(
             cBYE(status);
           }
           if ( ( col_idx == ncols) && ( c == rec_sep ) ) {
-            *ptr_eoln_idx = (uint32_t)(idx+1); // +1 because ub is exclusive
+            *ptr_eoln_idx = (uint32_t)(idx+1U); // +1 because ub is exclusive
             eoln_found = true;
             break;
           }
@@ -233,7 +233,7 @@ line_finder(
           if ( ( col_idx <  ncols) && ( c != fld_sep ) ) { go_BYE(-1); }
           if ( ( col_idx == ncols) && ( c != rec_sep ) ) { go_BYE(-1); }
           if ( ( col_idx == ncols) && ( c == rec_sep ) ) {
-            *ptr_eoln_idx = (uint32_t)(idx+1); // +1 because ub is exclusive
+            *ptr_eoln_idx = (uint32_t)(idx+1U); // +1 because ub is exclusive
             eoln_found = true;
             break;
           }

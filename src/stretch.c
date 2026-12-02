@@ -24,7 +24,7 @@ stretch(
   if ( !isfile(file_name) ) { go_BYE(-1); } 
   int64_t old_file_size = get_file_size(file_name);
   if ( old_file_size < 0 ) { go_BYE(-1); } 
-  if ( new_file_size ==  0) { go_BYE(-1); } 
+  if ( new_file_size ==  0U) { go_BYE(-1); } 
   if ( (uint64_t)old_file_size > new_file_size ) { go_BYE(-1); } 
   if ( (uint64_t)old_file_size == new_file_size ) { return status; } // nothing to do 
 

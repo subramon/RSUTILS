@@ -217,20 +217,20 @@ spooky_shorthash(
   uint64_t a, b, c, d;
   u.p8 = (const uint8_t *)message;
 
-  if (!ALLOW_UNALIGNED_READS && (u.i & 0x7))
+  if (!ALLOW_UNALIGNED_READS && (u.i & 0x7U))
   {
     (void)memcpy(buf, message, length);
     u.p64 = buf;
   }
 
-  remainder = length % 32;
+  remainder = length % 32U;
   a = *hash1;
   b = *hash2;
   c = SC_CONST;
   d = SC_CONST;
 
-  if ( length > 15 ) {
-    const uint64_t *endp = u.p64 + (length/32)*4;
+  if ( length > 15U ) {
+    const uint64_t *endp = u.p64 + (length/32U)*4;
 
     // handle all complete sets of 32 bytes
     for ( ; u.p64 < endp; u.p64 += 4) {
@@ -242,12 +242,12 @@ spooky_shorthash(
     }
 
     // Handle the case of 16+ remaining bytes.
-    if ( remainder >= 16 ) {
+    if ( remainder >= 16U ) {
       c += u.p64[0];
       d += u.p64[1];
       short_mix(&a, &b, &c, &d);
       u.p64 += 2;
-      remainder -= 16;
+      remainder -= 16U;
     }
   }
 
@@ -388,7 +388,7 @@ spooky_update(
   // handle all whole blocks of SC_BLOCKSIZE bytes
   endp = u.p64 + (length/SC_BLOCKSIZE)*SC_NUMVARS;
   remainder = (uint8_t)(length-(size_t)((const uint8_t *)endp - u.p8));
-  if ( ( ALLOW_UNALIGNED_READS ) || ( (u.i & 0x7) == 0 ) ) {
+  if ( ( ALLOW_UNALIGNED_READS ) || ( (u.i & 0x7U) == 0 ) ) {
     while (u.p64 < endp) {
       mix(u.p64, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
       u.p64 += SC_NUMVARS;
@@ -505,7 +505,7 @@ void spooky_hash128
   endp = u.p64 + (length/SC_BLOCKSIZE)*SC_NUMVARS;
 
   // handle all whole blocks of SC_BLOCKSIZE bytes
-  if (ALLOW_UNALIGNED_READS || (u.i & 0x7) == 0) {
+  if (ALLOW_UNALIGNED_READS || (u.i & 0x7U) == 0) {
       while (u.p64 < endp) {
 	  mix(u.p64, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
 	  u.p64 += SC_NUMVARS;

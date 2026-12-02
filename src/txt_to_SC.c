@@ -27,7 +27,7 @@ txt_to_SC(
         go_BYE(-1);
       }
     }
-    if ( sz < sz_out-1 ) {
+    if ( sz < sz_out-1U ) {
       out[sz++] = *cptr;
     }
     else {

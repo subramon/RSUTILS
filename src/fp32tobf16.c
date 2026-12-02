@@ -13,7 +13,7 @@ fp32tobf16(
   uint32_t exp  = ui32 & 0x7F800000u;
   exp = exp >> 23;
   uint32_t frac = ui32 & 0x007FFFFFu;
-  if ( ( exp == 0) && (frac == 0 ) ) { return 0; } // zero
+  if ( ( exp == 0U) && (frac == 0U ) ) { return 0; } // zero
   if (exp == 0xFFu) { return (uint16_t)(ui32 >> 16); } // infinity or NaNs
 
   uint32_t ui16 = 0;

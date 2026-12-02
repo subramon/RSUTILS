@@ -35,11 +35,11 @@ webserver(
   httpd = evhttp_new(base);
   //---------------------------------------------
   uint32_t sz = web_info->max_headers_size;
-  if ( sz == 0 ) { sz = 4096; } 
+  if ( sz == 0U ) { sz = 4096; } 
   evhttp_set_max_headers_size(httpd, sz); 
   //---------------------------------------------
   sz = web_info->max_body_size;
-  if ( sz == 0 ) { sz = 1048576; } 
+  if ( sz == 0U ) { sz = 1048576; } 
   evhttp_set_max_body_size(httpd, sz); 
   //---------------------------------------------
   /* 

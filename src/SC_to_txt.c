@@ -23,9 +23,9 @@ SC_to_txt(
         ( *cptr == ',' ) || 
         ( *cptr == '\n' ) || 
         ( *cptr == '\\' ) ) {
-      if ( sz >= nX-1 ) { go_BYE(-1); } X[sz++] = '\\';
+      if ( sz >= nX-1U ) { go_BYE(-1); } X[sz++] = '\\';
     }
-    if ( sz >= nX-1 ) { go_BYE(-1); } X[sz++] = *cptr;
+    if ( sz >= nX-1U ) { go_BYE(-1); } X[sz++] = *cptr;
   }
 BYE:
   return status ;

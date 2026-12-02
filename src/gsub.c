@@ -21,7 +21,7 @@ gsub(
   size_t len_b = strlen(b);
   size_t len_c = strlen(c);
 
-  if ( len_b == 0 ) {
+  if ( len_b == 0U ) {
     *ptr_result = strdup(a); // avoid infinite loop
     goto BYE;
   }
@@ -38,12 +38,12 @@ gsub(
   size_t new_len;
   if ( len_c >= len_b ) {
     if ( count > (SIZE_MAX - len_a - 1) / (len_c - len_b) ) { go_BYE(-1); }
-    new_len = len_a + count * (len_c - len_b) + 1;
+    new_len = len_a + count * (len_c - len_b) + 1U;
   }
   else {
     size_t shrink = count * (len_b - len_c);
     if ( shrink > len_a ) { go_BYE(-1); }
-    new_len = len_a - shrink + 1;
+    new_len = len_a - shrink + 1U;
   }
   char* result = malloc(new_len);
   if (!result) { go_BYE(-1); }
@@ -60,7 +60,7 @@ gsub(
     src = pos + len_b;
   }
   // Copy the remainder
-  (void)memcpy(dst, src, strlen(src) + 1);
+  (void)memcpy(dst, src, strlen(src) + 1U);
 
   *ptr_result = result; 
 BYE:

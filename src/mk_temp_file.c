@@ -14,8 +14,8 @@ mk_temp_file(
 
   if ( in_tmpl == NULL ) { go_BYE(-1); }
   size_t in_len = strlen(in_tmpl);
-  if ( in_len <= 6 ) { go_BYE(-1); }
-  if ( strcmp(in_tmpl + (in_len - 6), "XXXXXX") != 0 ) {
+  if ( in_len <= 6U ) { go_BYE(-1); }
+  if ( strcmp(in_tmpl + (in_len - 6U), "XXXXXX") != 0 ) {
     go_BYE(-1);
   }
 
@@ -25,7 +25,7 @@ mk_temp_file(
     fd = mkstemp(template); // modified by mkstemp
   }
   else {
-    size_t len = in_len + strlen(suffix) + 1;
+    size_t len = in_len + strlen(suffix) + 1U;
     template = malloc(len);
     if ( template == NULL ) { go_BYE(-1); }
     int nw = snprintf(template, len, "%s%s", in_tmpl, suffix);

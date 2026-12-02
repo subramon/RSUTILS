@@ -26,7 +26,7 @@ to_hex(
 // STOP FUNC DECL
 {
   static char hex[] = "0123456789abcdef";
-  return hex[code & 15];
+  return hex[code & (char)15];
 }
 
 /* Returns a url-encoded version of str */
@@ -47,7 +47,7 @@ url_encode(
   pstr = (char *)in_str; 
   size_t slen = strlen(in_str);
   if ( slen > (SIZE_MAX - 1) / 3 ) { go_BYE(-1); }
-  size_t len = slen * 3 + 1;
+  size_t len = slen * 3U + 1;
   out_str = malloc(len);
   return_if_malloc_failed(out_str);
   pbuf = out_str;
@@ -66,11 +66,11 @@ url_encode(
       chk_len++;
     }
     else {
-      if ( chk_len >= (len-3) ) { go_BYE(-1); } 
+      if ( chk_len >= (len-3U) ) { go_BYE(-1); } 
       *pbuf++ = '%'; 
       *pbuf++ = to_hex(*pstr >> 4); 
       *pbuf++ = to_hex(*pstr & 15);
-      chk_len += 3;
+      chk_len += 3U;
     }
     pstr++;
   }
@@ -98,7 +98,7 @@ url_decode(
   if ( ( in_str == NULL ) || ( *in_str == '\0' ) )  { go_BYE(-1); }
 
   pstr = (char *)in_str; 
-  size_t len = strlen(in_str) + 1;
+  size_t len = strlen(in_str) + 1U;
   out_str = malloc(len);
   return_if_malloc_failed(out_str);
   (void)memset(out_str, '\0', len);
@@ -153,7 +153,7 @@ ext_url_encode(
   status = url_encode(in_str, &out_str); cBYE(status);
   size_t out_len = strlen(out_str);
   if ( out_len >= sz_rslt_buf ) { go_BYE(-1); }
-  (void)memcpy(rslt_buf, out_str, out_len + 1);
+  (void)memcpy(rslt_buf, out_str, out_len + 1U);
 BYE:
   free_if_non_null(out_str);
   return status ;
@@ -174,7 +174,7 @@ ext_url_decode(
   status = url_decode(in_str, &out_str); cBYE(status);
   size_t out_len = strlen(out_str);
   if ( out_len >= sz_rslt_buf ) { go_BYE(-1); }
-  (void)memcpy(rslt_buf, out_str, out_len + 1);
+  (void)memcpy(rslt_buf, out_str, out_len + 1U);
 BYE:
   free_if_non_null(out_str);
   return status ;

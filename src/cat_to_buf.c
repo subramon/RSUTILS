@@ -32,18 +32,18 @@ cat_to_buf(
 
   if ( *str == '\0' ) { go_BYE(-1); }
   if ( buf == NULL ) { 
-    if ( bufsz != 0 ) { go_BYE(-1); } 
-    if ( buflen != 0 ) { go_BYE(-1); } 
+    if ( bufsz != 0U ) { go_BYE(-1); } 
+    if ( buflen != 0U ) { go_BYE(-1); } 
     buf = malloc(MIN_TO_ADD);
     return_if_malloc_failed(buf);
     (void)memset(buf, 0, MIN_TO_ADD);
     bufsz = MIN_TO_ADD;
   }
   else {
-    if ( bufsz == 0 ) { go_BYE(-1); }
+    if ( bufsz == 0U ) { go_BYE(-1); }
   }
-  if ( (l_str_len + buflen)  > (bufsz-1) ) { // +1 for nullc
-    uint32_t n1 = l_str_len + buflen +1;
+  if ( (l_str_len + buflen)  > (bufsz-1U) ) { // +1 for nullc
+    uint32_t n1 = l_str_len + buflen +1U;
     uint32_t n2 = l_str_len + bufsz;
     bufsz = mcr_max(n1, n2); 
     bufsz = (uint32_t)multiple_n(bufsz, 8);
@@ -52,7 +52,7 @@ cat_to_buf(
     (void)memset(newbuf, 0, bufsz); 
     if ( buf != NULL ) { 
       (void)memcpy(newbuf, buf, buflen); 
-      if ( newbuf[bufsz-1] != '\0' ) { go_BYE(-1); }
+      if ( newbuf[bufsz-1U] != '\0' ) { go_BYE(-1); }
       if ( newbuf[buflen] != '\0' ) { go_BYE(-1); }
     }
     free_if_non_null(buf); 
@@ -73,7 +73,7 @@ cat_to_buf(
   }
 #endif
   if ( buf[buflen] != '\0' ) { go_BYE(-1); } 
-  if ( buf[bufsz-1] != '\0' ) { go_BYE(-1); }
+  if ( buf[bufsz-1U] != '\0' ) { go_BYE(-1); }
   //---------------------------------------
   *ptr_buf    = buf;
   *ptr_bufsz  = bufsz;

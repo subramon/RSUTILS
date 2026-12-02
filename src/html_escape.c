@@ -17,7 +17,7 @@ html_escape(
 
   // Estimate a safe buffer size (worst case: all chars need escaping, each becoming ~6 chars)
   size_t input_len = strlen(input_string);
-  size_t output_buffer_size = input_len * 6 + 1; // +1 for null terminator
+  size_t output_buffer_size = input_len * 6U + 1; // +1 for null terminator
   char* output_string = (char*)malloc(output_buffer_size);
 
   if (output_string == NULL) {
@@ -57,7 +57,7 @@ html_escape(
       size_t replacement_len = strlen(replacement);
       if (current_output_len + replacement_len >= output_buffer_size) {
         // Reallocate if necessary (though initial estimate should be generous)
-        output_buffer_size = (current_output_len + replacement_len) * 2; // Double the size
+        output_buffer_size = (current_output_len + replacement_len) * 2U; // Double the size
         char* temp = (char*)realloc(output_string, output_buffer_size);
         if (temp == NULL) {
           perror("Failed to reallocate memory for escaped string");
@@ -66,11 +66,11 @@ html_escape(
         }
         output_string = temp;
       }
-      (void)memcpy(output_string + current_output_len, replacement, replacement_len + 1);
+      (void)memcpy(output_string + current_output_len, replacement, replacement_len + 1U);
       current_output_len += replacement_len;
     } else {
-      if (current_output_len + 1 >= output_buffer_size) {
-        output_buffer_size = (current_output_len + 1) * 2;
+      if (current_output_len + 1U >= output_buffer_size) {
+        output_buffer_size = (current_output_len + 1U) * 2;
         char* temp = (char*)realloc(output_string, output_buffer_size);
         if (temp == NULL) {
           perror("Failed to reallocate memory for escaped string");

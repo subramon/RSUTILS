@@ -18,7 +18,7 @@ split_str(
   // START: Get number of input files and their number n_outs 
   if ( ( in_str == NULL ) || ( *in_str == '\0' ) ) { go_BYE(-1); } 
   if ( ( sep == NULL ) || ( *sep == '\0' ) ) { go_BYE(-1); } 
-  if ( strlen(sep) > 1 ) { go_BYE(-1); }
+  if ( strlen(sep) > 1U ) { go_BYE(-1); }
   char c_sep = sep[0];
   //---------------------------------------------
   // Find out how many strings we will create 
@@ -56,7 +56,7 @@ split_str(
       lens[idx] = len;
       len = 0;
       if ( idx < n_outs ) { 
-        offs[idx+1] = (uint32_t)(i+1);
+        offs[idx+1U] = (uint32_t)(i+1);
       }
       idx++;
     }
@@ -65,8 +65,8 @@ split_str(
     }
   }
   for ( uint32_t i = 0; i < n_outs; i++ ) { 
-    outs[i] = malloc(lens[i] + 1);
-    (void)memset(outs[i], 0, lens[i] + 1);
+    outs[i] = malloc(lens[i] + 1U);
+    (void)memset(outs[i], 0, lens[i] + 1U);
     (void)memcpy(outs[i], in_str+offs[i], lens[i]);
   }
 BYE:
@@ -101,10 +101,10 @@ split_str_nullc_sep(
   for ( uint32_t i = 0; i < n_outs; i++ ) { 
     uint32_t len = (uint32_t)strlen(cptr);
     outs[i] = strdup(cptr);
-    cptr += (len+1);
+    cptr += (len+1U);
     // to make sure you have not gone too far down in_str
-    offset += (len+1);
-    if ( len_in_str > 0 ) {
+    offset += (len+1U);
+    if ( len_in_str > 0U ) {
       if ( offset > len_in_str ) { go_BYE(-1); }
     }
   }

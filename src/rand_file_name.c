@@ -21,9 +21,9 @@ rand_file_name(
                'A', 'B', 'C', 'D', 'E', 'F' };
   static uint32_t seed = 0;
   static struct drand48_data buffer;
-  if (  bufsz < 47 ) { go_BYE(-1); }
+  if (  bufsz < 47U ) { go_BYE(-1); }
   (void)memset(buf, '\0', bufsz);
-  if ( seed == 0 ) { 
+  if ( seed == 0U ) { 
     seed = (uint32_t)rdtsc();
     srand48_r(seed, &buffer);
   }
@@ -38,7 +38,7 @@ rand_file_name(
   buf[bufidx++] = '_';
   for ( int i = 0; i < 16; i++ ) {  // 16 bytes
     uint8_t c = (uint8_t)ct[i];
-    uint8_t c1 = c & 15;
+    uint8_t c1 = c & 15U;
     uint8_t c2 = c >> 4;
     buf[bufidx++] = hex[c1];
     buf[bufidx++] = hex[c2];

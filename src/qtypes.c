@@ -70,12 +70,12 @@ get_format(
   if ( str_qtype == NULL ) { WHEREAMI; return NULL; }
   if ( strncmp(str_qtype, "TM1:", strlen("TM1:")) == 0 ) { 
     const char *cptr = str_qtype + strlen("TM1:");
-    if ( strlen(cptr) == 0 ) { WHEREAMI; return NULL; }
+    if ( strlen(cptr) == 0U ) { WHEREAMI; return NULL; }
     return strdup(cptr);
   }
   if ( strncmp(str_qtype, "TM:", strlen("TM:")) == 0 ) { 
     const char *cptr = str_qtype + strlen("TM:");
-    if ( strlen(cptr) == 0 ) { WHEREAMI; return NULL; }
+    if ( strlen(cptr) == 0U ) { WHEREAMI; return NULL; }
     return strdup(cptr);
   }
   return NULL;

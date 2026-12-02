@@ -18,7 +18,7 @@ mk_dir_file_name(
   char *fname = NULL; 
 
   if ( ( f == NULL ) || ( *f == '\0' ) ) { go_BYE(-1); }
-  size_t len = strlen(f) + 8; // +8 for kosuru
+  size_t len = strlen(f) + 8U; // +8 for kosuru
   if ( ( d != NULL ) && ( *d != '\0' ) ) {
     len += strlen(d);
   }
@@ -29,7 +29,7 @@ mk_dir_file_name(
     if ( ( nw < 0 ) || ( (size_t)nw >= len ) ) { go_BYE(-1); }
   }
   else {
-    (void)memcpy(fname, f, strlen(f) + 1);
+    (void)memcpy(fname, f, strlen(f) + 1U);
   }
   *ptr_fname = fname;
 BYE:

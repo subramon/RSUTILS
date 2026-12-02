@@ -61,9 +61,9 @@ xcurl(
   }
   cBYE(status); 
   if ( userdata.base != NULL ) {
-    *ptr_str_response = malloc(userdata.size + 1);
+    *ptr_str_response = malloc(userdata.size + 1U);
     if ( *ptr_str_response == NULL ) { go_BYE(-1); }
-    (void)memset(*ptr_str_response, 0, userdata.size + 1);
+    (void)memset(*ptr_str_response, 0, userdata.size + 1U);
     (void)memcpy(*ptr_str_response, userdata.base, userdata.size);
   }
 

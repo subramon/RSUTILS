@@ -54,7 +54,7 @@ int mem_info(size_t *ptr_pagesize, int64_t *ptr_bytes, size_t *ptr_pages)
   int status = 0;
   *ptr_pagesize = (size_t)sysconf(_SC_PAGESIZE);
   *ptr_bytes = (int64_t)getCurrentRSS();
-  if (((size_t)(*ptr_bytes) % *ptr_pagesize) != 0) {
+  if (((size_t)(*ptr_bytes) % *ptr_pagesize) != 0U) {
     go_BYE(-1);
   }
   *ptr_pages = (size_t)(*ptr_bytes / (int64_t)(*ptr_pagesize));

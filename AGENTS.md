@@ -24,4 +24,6 @@
 ## Tooling & config
 - clang-format registered for `.c`/`.h` (opencode.json).
 - Coding standard: SEI CERT C (auto-loaded: `CONTRIBUTING.md`, `docs/c-style-guide.md`). CONTRIBUTING.md's CMake/ctest workflow is stale — use the Makefiles.
+- Point out deviations from requirements in misra_guidelines.md but 
+do not enforce these requirements.
 - opencode.json provider "Basalt Remote Node"; model key `Qwen3.8-Flash-Next UD-IQ2_XS`.

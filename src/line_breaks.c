@@ -27,13 +27,13 @@ line_breaks(
   return_if_fopen_failed(ofp, outfile, "wb");
 
   status = rs_mmap(infile, &X, &nX, 0); cBYE(status);
-  if ( X[nX-1] != eoln ) { 
+  if ( X[nX-1U] != eoln ) { 
     (void)fprintf(stderr, "File should terminate with eoln = ascii [%d]\n", eoln);
     go_BYE(-1);
   }
   uint32_t len = 0; 
   for ( uint64_t xidx = 0; xidx < nX; xidx++ ) { 
-    len++; if ( len >= 65535 ) { go_BYE(-1); }
+    len++; if ( len >= 65535U ) { go_BYE(-1); }
     if ( X[xidx] == eoln ) { 
       (void)fwrite(&len, sizeof(uint16_t), 1, ofp);
       len = 0; 

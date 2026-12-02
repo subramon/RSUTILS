@@ -17,5 +17,5 @@ get_time_usec(
   struct timeval Tps; 
   struct timezone Tpf;
   gettimeofday (&Tps, &Tpf);
-  return ((uint64_t )Tps.tv_usec + 1000000* (uint64_t )Tps.tv_sec);
+  return ((uint64_t )Tps.tv_usec + 1000000U* (uint64_t )Tps.tv_sec);
 }

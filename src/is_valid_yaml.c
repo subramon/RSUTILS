@@ -11,7 +11,7 @@ is_valid_yaml(
   int status = 0;
   yaml_parser_t parser;
   if (!yaml_parser_initialize(&parser)) { go_BYE(-1); }
-  if ( ( str == NULL ) || ( len == 0 ) ) { go_BYE(-1); }
+  if ( ( str == NULL ) || ( len == 0U ) ) { go_BYE(-1); }
   yaml_parser_set_input_string(&parser, str, len);
   yaml_event_t event;
   int done = 0; 

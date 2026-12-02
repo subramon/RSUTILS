@@ -45,7 +45,7 @@ rs_mmap(
   len = (size_t)filestat.st_size;
   /* It is okay for file size to be 0 */
   *ptr_file_size = SIZE_MAX;
-  if ( len == 0 ) { 
+  if ( len == 0U ) { 
     *ptr_mmapped_file = NULL;
     *ptr_file_size = 0;
     goto BYE;

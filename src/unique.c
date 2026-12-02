@@ -18,49 +18,49 @@ copy_where_good(
   switch ( qtype ) { 
     case I1 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((int8_t *)vals)[outidx++] = ((const int8_t *const)in_vals)[i];
         }
       }
       break;
     case I2 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((int16_t *)vals)[outidx++] = ((const int16_t *const)in_vals)[i];
         }
       }
       break;
     case I4 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((int32_t *)vals)[outidx++] = ((const int32_t *const)in_vals)[i];
         }
       }
       break;
     case I8 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((int64_t *)vals)[outidx++] = ((const int64_t *const)in_vals)[i];
         }
       }
       break;
     case F2 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((bfloat16 *)vals)[outidx++] = ((const bfloat16 *const)in_vals)[i];
         }
       }
       break;
     case F4 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((float *)vals)[outidx++] = ((const float *const)in_vals)[i];
         }
       }
       break;
     case F8 :
       for ( uint32_t i = 0; i < in_n; i++ ) {
-        if ( nn[i] == 1 ) {
+        if ( nn[i] == (char)1 ) {
           ((double *)vals)[outidx++] = ((const double *const)in_vals)[i];
         }
       }
@@ -90,7 +90,7 @@ num_unique(
   int status = 0;
   void *vals = NULL;  uint32_t n = 0;
   if ( in_vals == NULL ) { go_BYE(-1); }
-  if ( in_n   <= 0     ) { go_BYE(-1); }
+  if ( in_n   <= 0U     ) { go_BYE(-1); }
   uint32_t num = 1;
   int8_t   valI1; const int8_t   *I1vals = (const int8_t * const)in_vals;
   int16_t  valI2; const int16_t  *I2vals = (const int16_t * const)in_vals;
@@ -99,7 +99,7 @@ num_unique(
   bfloat16 valF2; const bfloat16 *F2vals = (const bfloat16 * const)in_vals;
   float    valF4; const float    *F4vals = (const float * const)in_vals;
   double   valF8; const double   *F8vals = (const double * const)in_vals;
-  size_t width = get_width_c_qtype(qtype); if ( width == 0 ) { go_BYE(-1); }
+  size_t width = get_width_c_qtype(qtype); if ( width == 0U ) { go_BYE(-1); }
 
   vals = malloc(in_n * width); return_if_malloc_failed(vals);
   if ( nn == NULL ) { 
@@ -107,10 +107,10 @@ num_unique(
   }
   else {
     for ( uint32_t i = 0; i < in_n; i++ ) { 
-      if ( ( nn[i] != 0 ) && ( nn[i] != 1 ) ) { go_BYE(-1); }
-      if ( nn[i] != 0 ) { n++; }
+      if ( ( nn[i] != (char)0 ) && ( nn[i] != (char)1 ) ) { go_BYE(-1); }
+      if ( nn[i] != (char)0 ) { n++; }
     }
-    if ( n == 0 ) { *ptr_num = 0; goto BYE; } // all null values
+    if ( n == 0U ) { *ptr_num = 0; goto BYE; } // all null values
     status = copy_where_good(in_vals, nn, in_n, qtype, vals, n); 
     cBYE(status);
   }
@@ -213,7 +213,7 @@ is_unique(
     )
 {
   if ( vals == NULL ) { WHEREAMI; return false; }
-  if ( n   <= 0     ) { WHEREAMI; return false; }
+  if ( n   <= 0U     ) { WHEREAMI; return false; }
 
   int8_t  this_valI1, valI1;
   int16_t this_valI2, valI2;
@@ -224,7 +224,7 @@ is_unique(
 
   bool val_seen = false;
   for ( uint32_t i = 0; i < n; i++ ) { 
-    if ( ( nn == NULL ) || ( nn[i] == 1 ) ) {
+    if ( ( nn == NULL ) || ( nn[i] == (char)1 ) ) {
       switch ( qtype ) { 
         case I1 : 
           this_valI1 = ((const int8_t *const)vals)[i];
@@ -311,8 +311,8 @@ num_unique_saturated(
   uint32_t max_w = sizeof(double); // TODO P4 can handle only limited qtypes
 
   if ( vals == NULL ) { go_BYE(-1); }
-  if ( n   <= 0     ) { go_BYE(-1); }
-  if ( max_n_uq <= 0 ) { go_BYE(-1); }
+  if ( n   <= 0U     ) { go_BYE(-1); }
+  if ( max_n_uq <= 0U ) { go_BYE(-1); }
   uq_vals = malloc(max_n_uq * max_w);
   return_if_malloc_failed(uq_vals);
 

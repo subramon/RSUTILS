@@ -29,7 +29,7 @@ file_cat(
   dfp = fopen(dst, "a");
   return_if_fopen_failed(dfp, dst, "a");
   status = rs_mmap(src, &X, &nX, 0); cBYE(status);
-  if ( nX == 0 ) { goto BYE; }
+  if ( nX == 0U ) { goto BYE; }
   (void)fwrite(X, nX, 1, dfp);
 
 BYE:

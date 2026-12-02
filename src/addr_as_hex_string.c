@@ -61,7 +61,7 @@ addr_as_hex_string(
   (void)memset(rslt, 0,  16+8); 
   uint64_t y = (uint64_t)x;
   for ( int i = 0; i < 16; i++ )  {
-    uint64_t z = y & 0xF;
+    uint64_t z = y & 0xFU;
     char digit =  hex((uint8_t)z);
     rslt[i] = digit;
     y = y >> 4; 

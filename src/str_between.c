@@ -33,9 +33,9 @@ str_between(
   // If no match found, then quit 
   if ( cptr3 == NULL ) { return status; }
   size_t len = (size_t)(cptr3 - cptr2);
-  val = malloc(len+1);
+  val = malloc(len+1U);
   if ( val == NULL ) { go_BYE(-1); }
-  (void)memset(val, 0,  len+1);
+  (void)memset(val, 0,  len+1U);
   (void)memcpy(val, cptr2, len);
   *ptr_val = val;
 BYE:

@@ -50,9 +50,9 @@ const struct uri uri_initializer = {
 const struct uri uri_http_initializer = {
 &uri_http_initializer,
 
-{ "http", sizeof "http" - 1 },
+{ "http", sizeof "http" - 1U },
 { 0, 0 },
-{ "/", sizeof "/" - 1 },
+{ "/", sizeof "/" - 1U },
 { 0, 0 },
 { 0, 0 },
 }; /* uri_http_initializer */
@@ -257,8 +257,8 @@ src.pos = src.nxt + 1;
 done:
 *state = src.pos - (unsigned char *)str;
 
-if ((key.iov_len == 0 && (flags & URI_SKIP_NO_KEY))
-|| (value.iov_len == 0 && (flags & URI_SKIP_NO_VALUE)))
+if ((key.iov_len == 0U && (flags & URI_SKIP_NO_KEY))
+|| (value.iov_len == 0U && (flags & URI_SKIP_NO_VALUE)))
 {goto next;}
 
 if (key.iov_base != 0)
@@ -310,14 +310,14 @@ if (!(*state & URI_DECODE_ESCAPED) && ch != '%')
 if ((*state & URI_DECODE_ESCAPED) && BASE16_VALUE_INVALID == base16_value[ch])
 {return URI_DECODE_PUTC_INVALID;}
 
-*chars = (*chars << CHAR_BIT) | (0xff & ch);
+*chars = (*chars << CHAR_BIT) | (0xffU & ch);
 
 ++(*nchars);
 
 switch (*nchars) {
 case 3:
-hi = 0xff & (*chars >> (1 * CHAR_BIT));
-lo = 0xff & (*chars >> (0 * CHAR_BIT));
+hi = 0xffU & (*chars >> (1 * CHAR_BIT));
+lo = 0xffU & (*chars >> (0 * CHAR_BIT));
 
 *chars = 0;
 *nchars = 0;
@@ -343,7 +343,7 @@ return URI_DECODE_PUTC_INVALID;
 size_t uri_decode(void *buf, size_t blen, const void *str, size_t slen, char **end, const void *stop, size_t nstop, uri_decode_t *state) {
 struct { unsigned char *pos, *end; } src, dst;
 unsigned long chars = *state & ((1 << (3 * CHAR_BIT)) - 1);
-int nchars = (*state >> (3 * CHAR_BIT)) & 0x03;
+int nchars = (*state >> (3 * CHAR_BIT)) & 0x03U;
 int ch;
 
 src.pos = (unsigned char *)str;
@@ -388,7 +388,7 @@ unsigned i = 0;
 unsigned n = 0;
 
 for (; 0 == uri_next_query(&q, u->query.iov_base, u->query.iov_len, &s, flags); i++, q = uri_query_initializer) {
-if (msiz >= howmany(i + 1, CHAR_BIT) && isset(mask, i))
+if (msiz >= howmany(i + 1U, CHAR_BIT) && isset(mask, i))
 {continue;}
 
 if (n++ > 0) {
@@ -539,7 +539,7 @@ pos = beg
 = q.value.iov_base;
 end = pos + q.value.iov_len;
 
-while (0 < (n = uri_decode(&buf[len], 1, pos, end - pos, &pos, 0, 0, &st))) {
+while (0U < (n = uri_decode(&buf[len], 1, pos, end - pos, &pos, 0, 0, &st))) {
 len += n;
 }
 

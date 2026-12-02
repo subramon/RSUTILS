@@ -7,7 +7,7 @@ is_multiple_n(
     uint32_t n
     )
 {
-  if ( x == 0 ) { return false; }
+  if ( x == 0U ) { return false; }
   if ( ( ( x / n ) * n ) != x ) { return false; } else { return true; }
 }
 
@@ -17,7 +17,7 @@ multiple_n(
     uint32_t n
     )
 {
-  if ( n == 8 )  {
+  if ( n == 8U )  {
   uint64_t m = (x >> 3) << 3;
   if ( m != x ) { m += n; }
   return m;
