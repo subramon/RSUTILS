@@ -1,48 +1,26 @@
 return {
   {
     "neovim/nvim-lspconfig",
+    -- nothing requires nvim-lspconfig, so load it at startup: it supplies each
+    -- server's cmd, filetypes and root_markers through its lsp/*.lua runtime
+    -- files, which is what vim.lsp.enable() below resolves
+    event = "VeryLazy",
     dependencies = {
-      -- Automatically install LSPs to stdpath for Neovim
+      -- Automatically install language servers into stdpath
       { "williamboman/mason.nvim", opts = {} },
       "williamboman/mason-lspconfig.nvim",
     },
     config = function()
-      -- Ensure clangd and lua_ls are installed automatically
       require("mason-lspconfig").setup({
-        ensure_installed = { "clangd", "lua_ls" },
+        ensure_installed = { "clangd", "lua_ls", "texlab" },
       })
 
-      -- 1. Configure Lua LSP (lua_ls) using Neovim's native API
-      vim.lsp.config("lua_ls", {
-        settings = {
-          Lua = {
-            runtime = { version = "LuaJIT" },
-            diagnostics = {
-              globals = { "vim" }, -- Fixes "Undefined global `vim`" warning
-            },
-            workspace = {
-              checkThirdParty = false,
-              library = vim.api.nvim_get_runtime_file("", true),
-            },
-          },
-        },
-      })
-
-      -- 2. Configure C/C++ LSP (clangd)
-      -- nvim-lspconfig already provides great defaults, so you only need
-      -- to call vim.lsp.config if you want to pass custom flags:
-      vim.lsp.config("clangd", {
-        cmd = {
-          "clangd",
-          "--background-index",
-          "--clang-tidy",
-          "--header-insertion=iwyu",
-        },
-      })
-
-      -- 3. Enable both servers
-      vim.lsp.enable({ "lua_ls", "clangd" })
+      -- What each server is configured with lives in after/lsp/<name>.lua, not
+      -- in a vim.lsp.config() call here. mason-lspconfig enables the servers it
+      -- installs, and enabling caches the resolved config, so a vim.lsp.config
+      -- call could be dropped on the floor depending on load order. after/ files
+      -- cannot be missed: they are part of how the config gets resolved.
+      vim.lsp.enable({ "lua_ls", "clangd", "texlab" })
     end,
   },
 }
-

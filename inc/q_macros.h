@@ -1,9 +1,11 @@
-#ifndef RSUTILS_INC_Q_MACROS_H
-#define RSUTILS_INC_Q_MACROS_H
+#ifndef __Q_MACROS_H
+#define __Q_MACROS_H
 #include <stdio.h>
 #include <stdlib.h>
 #define WHEREAMI                                                               \
-  { (void)fprintf(stderr, "Line %3d of File %s \n", __LINE__, __FILE__); }
+  {                                                                            \
+    (void)fprintf(stderr, "Line %3d of File %s \n", __LINE__, __FILE__);       \
+  }
 /*-------------------------------------------------------*/
 #define go_BYE(x)                                                              \
   {                                                                            \
@@ -123,8 +125,7 @@
 #define set_bit(x, i) (x = (x) | ((uint64_t)1 << (i)))
 
 /* Following assumes word starts at 0's */
-#define set_bit_val(word, bit_idx, val)                                        \
-  { word = word | (val << bit_idx) }
+#define set_bit_val(word, bit_idx, val) {word = word | (val << bit_idx)}
 
 #define unset_bit(x, i) (x = (x) & ~((uint64_t)1 << (i)))
 
@@ -169,4 +170,4 @@
       conn = NULL;                                                             \
     }                                                                          \
   }
-#endif
+#endif // __Q_MACROS_H

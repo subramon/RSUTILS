@@ -50,7 +50,7 @@
 | **Rule 1.2** | Advisory | Language extensions should not be used. |
 | **Rule 1.3** | Required | There shall be no occurrence of undefined or critical unspecified behavior. |
 | **Rule 1.4** | Required | Emergent language features (such as C11/C18 features not yet explicitly vetted by older guidelines) shall not be used inappropriately. |
-| **Rule 1.5** | Required | Obsolescent language features shall not be used. |
+| **Rule 1.5** | Required | Obsolete language features shall not be used. |
 
 ---
 
@@ -95,7 +95,7 @@
 | **Rule 5.2** | Required | Identifiers declared in the same scope and name space shall be distinct. |
 | **Rule 5.3** | Required | An identifier declared in an inner scope shall not hide an identifier declared in an outer scope. |
 | **Rule 5.4** | Required | Macro identifiers shall be distinct. |
-| **Rule 5.5** | Required | All macro identifieers should start with m\_ |
+| **Rule 5.5** | Required | All macro identifiers should start with M\_ |
 | **Rule 5.6** | Required | A `typedef` name shall be a unique identifier. |
 | **Rule 5.7** | Required | A tag name shall be a unique identifier. |
 | **Rule 5.8** | Required | Identifiers that define objects or functions with external linkage shall be unique. |
