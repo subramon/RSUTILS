@@ -39,6 +39,9 @@ cat_to_buf(
     memset(buf, 0, MIN_TO_ADD);
     bufsz = MIN_TO_ADD;
   }
+  else {
+    if ( bufsz == 0 ) { go_BYE(-1); }
+  }
   if ( (l_str_len + buflen)  > (bufsz-1) ) { // +1 for nullc
     uint32_t n1 = l_str_len + buflen +1;
     uint32_t n2 = l_str_len + bufsz;

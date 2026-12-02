@@ -35,3 +35,23 @@ BYE:
   }
   return status ;
 }
+#include "txt_to_F4.h"
+#include "txt_to_F8.h"
+int
+main()
+{
+  int status = 0;
+  char *s1 = "1234.56";
+  int32_t i4;
+  float f4;
+  double f8;
+  status = txt_to_I4(s1, &i4);
+  if ( status == 0 ) { go_BYE(-1); status = 0; }
+  status = txt_to_F4(s1, &f4); cBYE(status);
+  char *s2 = "1234.56.78";
+  status = txt_to_F8(s2, &f8); 
+  if ( status == 0 ) { go_BYE(-1); status = 0; }
+  printf("SUCCESS\n");
+BYE:
+  return status;
+}

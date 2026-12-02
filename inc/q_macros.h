@@ -1,5 +1,7 @@
 #ifndef RSUTILS_INC_Q_MACROS_H
 #define RSUTILS_INC_Q_MACROS_H
+#include <stdio.h>
+#include <stdlib.h>
 #define WHEREAMI { fprintf(stderr, "Line %3d of File %s \n", __LINE__, __FILE__);  }
 /*-------------------------------------------------------*/
 #define go_BYE(x) { WHEREAMI; status = x ; goto BYE; }
