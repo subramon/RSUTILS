@@ -54,10 +54,10 @@ strnstr(
     do {
       do {
         if (slen-- < 1 || (sc = *s++) == '\0')
-          return (NULL);
+          {return (NULL);}
       } while (sc != c);
       if (len > slen)
-        return (NULL);
+        {return (NULL);}
     } while (strncmp(s, find, len) != 0);
     s--;
   }

@@ -315,7 +315,7 @@ void driver2()
       {
 	for (m=0; m<8; ++m) /*-------- for serveral possible levels, */
 	{
-	  for (l=0; l<HASHSTATE; ++l) e[l]=f[l]=g[l]=h[l]=x[l]=y[l]=~((ub8)0);
+	  for (l=0; l<HASHSTATE; ++l) {e[l]=f[l]=g[l]=h[l]=x[l]=y[l]=~((ub8)0);}
 
       	  /*---- check that every input bit affects every output bit */
 	  for (k=0; k<MAXPAIR; k+=2)
@@ -339,11 +339,11 @@ void driver2()
 	      h[l] &= ~c[l];
 	      x[l] &= d[l];
 	      y[l] &= ~d[l];
-	      if (e[l]|f[l]|g[l]|h[l]|x[l]|y[l]) finished=0;
+	      if (e[l]|f[l]|g[l]|h[l]|x[l]|y[l]) {finished=0;}
 	    }
-	    if (finished) break;
+	    if (finished) {break;}
 	  }
-	  if (k>z) z=k;
+	  if (k>z) {z=k;}
 	  if (k==MAXPAIR) 
 	  {
 	     printf("Some bit didn't change: ");
@@ -352,7 +352,7 @@ void driver2()
 	     printf("i %ld j %ld m %ld len %ld\n",
 	            (ub4)i,(ub4)j,(ub4)m,(ub4)hlen);
 	  }
-	  if (z==MAXPAIR) goto done;
+	  if (z==MAXPAIR) {goto done;}
 	}
       }
     }
@@ -404,7 +404,7 @@ void driver3()
     for (i=0; i<MAXLEN; ++i)
     {
       len = i;
-      for (j=0; j<i; ++j) *(b+j)=0;
+      for (j=0; j<i; ++j) {*(b+j)=0;}
 
       /* these should all be equal */
       ref = hash(b, len, (ub8)1);
@@ -428,7 +428,7 @@ void driver3()
 
 
   buf[0] = ~0;
-  for (i=0; i<HASHSTATE; ++i) state[i] = 1;
+  for (i=0; i<HASHSTATE; ++i) {state[i] = 1;}
   printf("These should all be different\n");
   for (i=0, h=0; i<8; ++i)
   {

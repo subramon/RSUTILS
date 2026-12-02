@@ -12,7 +12,7 @@
 static char *read_entire_file(const char *path) {
   FILE *f = fopen(path, "rb");
   if (!f)
-    return NULL;
+    {return NULL;}
 
   size_t cap = 4096, len = 0;
   char *buf = malloc(cap);
@@ -36,7 +36,7 @@ static char *read_entire_file(const char *path) {
     len += n;
     if (n == 0) {
       if (feof(f))
-        break;
+        {break;}
       if (ferror(f)) {
         free(buf);
         (void)fclose(f);
@@ -46,7 +46,7 @@ static char *read_entire_file(const char *path) {
   }
   char *nb = realloc(buf, len + 1);
   if (nb)
-    buf = nb;
+    {buf = nb;}
   buf[len] = '\0';
   (void)fclose(f);
   return buf;
@@ -66,7 +66,7 @@ static char *read_entire_file(const char *path) {
 int run_cmd_capture(const char *const cmd, int *status_out, char **str_out,
                     char **str_err) {
   if (!cmd || !status_out || !str_out || !str_err)
-    return -1;
+    {return -1;}
 
   *status_out = -1;
   *str_out = NULL;
@@ -112,11 +112,11 @@ int run_cmd_capture(const char *const cmd, int *status_out, char **str_out,
   }
 
   if (WIFEXITED(rc))
-    *status_out = WEXITSTATUS(rc);
+    {*status_out = WEXITSTATUS(rc);}
   else if (WIFSIGNALED(rc))
-    *status_out = 128 + WTERMSIG(rc);
+    {*status_out = 128 + WTERMSIG(rc);}
   else
-    *status_out = rc;
+    {*status_out = rc;}
 
   *str_out = read_entire_file(out_tmpl);
   *str_err = read_entire_file(err_tmpl);
@@ -125,8 +125,8 @@ int run_cmd_capture(const char *const cmd, int *status_out, char **str_out,
   unlink(err_tmpl);
 
   if (!*str_out)
-    *str_out = strdup("");
+    {*str_out = strdup("");}
   if (!*str_err)
-    *str_err = strdup("");
+    {*str_err = strdup("");}
   return (*str_out && *str_err) ? 0 : -1;
 }

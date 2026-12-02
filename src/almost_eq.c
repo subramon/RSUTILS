@@ -13,7 +13,7 @@ bool almost_eq_relative_F4(float A, float B, float maxRelDiff) {
   float largest = (B > A) ? B : A;
 
   if (diff <= largest * maxRelDiff)
-    return true;
+    {return true;}
   return false;
 }
 bool almost_eq_relative_F8(double A, double B, double maxRelDiff) {
@@ -28,6 +28,6 @@ bool almost_eq_relative_F8(double A, double B, double maxRelDiff) {
   double largest = (B > A) ? B : A;
 
   if (diff <= largest * maxRelDiff)
-    return true;
+    {return true;}
   return false;
 }

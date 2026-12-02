@@ -38,7 +38,7 @@ static size_t getCurrentRSS(void) {
   long rss = 0L;
   FILE *fp = NULL;
   if ((fp = fopen("/proc/self/statm", "r")) == NULL)
-    return (size_t)0L; /* Can't open? */
+    {return (size_t)0L;} /* Can't open? */
   if (fscanf(fp, "%*s%ld", &rss) != 1) {
     (void)fclose(fp);
     return (size_t)0L; /* Can't read? */

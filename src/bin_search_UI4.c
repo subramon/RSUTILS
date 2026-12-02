@@ -19,8 +19,8 @@ bin_search_UI4(
   *ptr_pos = 0; 
   uint32_t lb, ub, mid;
 
-  if ( X == NULL ) go_BYE(-1);
-  if ( nX <= 0 ) go_BYE(-1);
+  if ( X == NULL ) {go_BYE(-1);}
+  if ( nX <= 0 ) {go_BYE(-1);}
   //-- Handle degenerate case
   if ( nX == 1 ) { 
     if ( X[0] == key ) { 

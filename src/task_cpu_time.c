@@ -36,7 +36,7 @@ get_task_cpu_time(
   char fname[200];
   (void)snprintf(fname, sizeof(fname), "/proc/self/task/%d/stat", (int)tid);
   FILE *fp = fopen(fname, "r");
-  if ( !fp ) return -1;
+  if ( !fp ) {return -1;}
 
   // ucpu = user CPU clock ticks
   // scpu = system CPU clock ticks
@@ -48,7 +48,7 @@ get_task_cpu_time(
     tot_cpu = ucpu + scpu; 
   }
   else
-    (void)printf("Unable to read stat file\n");
+    {(void)printf("Unable to read stat file\n");}
 
   (void)fclose(fp);
   return tot_cpu;
