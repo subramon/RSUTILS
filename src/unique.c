@@ -103,7 +103,7 @@ num_unique(
 
   vals = malloc(in_n * width); return_if_malloc_failed(vals);
   if ( nn == NULL ) { 
-    memcpy(vals, in_vals, in_n*width); n = in_n;
+    (void)memcpy(vals, in_vals, in_n*width); n = in_n;
   }
   else {
     for ( uint32_t i = 0; i < in_n; i++ ) { 
@@ -194,7 +194,7 @@ num_unique(
       }
       break;
     default : 
-      fprintf(stderr, "TODO P4\n"); go_BYE(-1);
+      (void)fprintf(stderr, "TODO P4\n"); go_BYE(-1);
       break;
   }
   *ptr_num = num;

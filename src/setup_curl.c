@@ -22,7 +22,7 @@ WriteMemoryCallback(
     if ( U->offset != 0 ) { WHEREAMI; return 0; }
     U->size = 1024; // some initial starting point 
     U->base = malloc(U->size);
-    memset(U->base, 0, U->size);
+    (void)memset(U->base, 0, U->size);
   }
 
   size_t newsize = U->size; 
@@ -36,7 +36,7 @@ WriteMemoryCallback(
     if ( U->base == NULL ) { WHEREAMI; return 0; } 
     U->size = newsize;
   }
-  memcpy(U->base+U->offset, contents, bytes_to_write);
+  (void)memcpy(U->base+U->offset, contents, bytes_to_write);
   U->offset += bytes_to_write; 
   return bytes_to_write;
 }
@@ -53,10 +53,10 @@ setup_curl(
   CURLcode res;
 
   curl_userdata_t *U = (curl_userdata_t *)userdata;
-  memset(U, 0, sizeof(curl_userdata_t));
+  (void)memset(U, 0, sizeof(curl_userdata_t));
   U->size = 2048;
   U->base = malloc(U->size); 
-  memset(U->base, 0, U->size);
+  (void)memset(U->base, 0, U->size);
 
   ch = curl_easy_init();
   if ( ch == NULL ) { go_BYE(-1); }

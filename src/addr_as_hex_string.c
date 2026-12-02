@@ -58,7 +58,7 @@ addr_as_hex_string(
 {
   if ( x == NULL ) { WHEREAMI; return NULL; }
   char *rslt = malloc(16+8); 
-  memset(rslt, 0,  16+8); 
+  (void)memset(rslt, 0,  16+8); 
   uint64_t y = (uint64_t)x;
   for ( int i = 0; i < 16; i++ )  {
     uint64_t z = y & 0xF;

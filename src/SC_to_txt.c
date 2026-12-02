@@ -16,7 +16,7 @@ SC_to_txt(
 {
   int status = 0;
   size_t sz = 0;
-  memset(X, '\0', nX);
+  (void)memset(X, '\0', nX);
   if ( in == NULL ) { go_BYE(-1); }
   for ( char *cptr = in; *cptr != '\0'; cptr++ ) { 
     if ( ( *cptr == '"' ) || 

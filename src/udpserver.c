@@ -54,7 +54,7 @@ void *udpserver(
   /*
    * build the server's Internet address
    */
-  memset(&serveraddr, 0, sizeof(serveraddr));
+  (void)memset(&serveraddr, 0, sizeof(serveraddr));
   serveraddr.sin_family = AF_INET;
   serveraddr.sin_addr.s_addr = htonl(INADDR_ANY);
   serveraddr.sin_port = htons(port);
@@ -84,7 +84,7 @@ void *udpserver(
     /*
      * recvfrom: receive a UDP datagram from a client
      */
-    memset(buf, 0, UDP_BUFSIZE);
+    (void)memset(buf, 0, UDP_BUFSIZE);
     ssize_t n_recv = recvfrom(sockfd, buf, UDP_BUFSIZE, 0,
         (struct sockaddr *) &clientaddr, &clientlen);
     if (n_recv < 0) { 
@@ -107,7 +107,7 @@ void *udpserver(
     printf("server received datagram from %s (%s)\n", 
         hostp->h_name, hostaddrp);
     */
-    printf("server received %u bytes\n", (uint32_t)n_recv);
+    (void)printf("server received %u bytes\n", (uint32_t)n_recv);
     // Now for the custom processing 
     status = udp_info->proc_req_fn(buf, (uint32_t)n_recv, udp_info->X); 
     cBYE(status);
@@ -118,6 +118,6 @@ void *udpserver(
   udp_info->t_stop = get_time_usec(); 
 BYE:
   udp_info->status = status; 
-  fprintf(stdout, "UDP Server terminating\n");
+  (void)fprintf(stdout, "UDP Server terminating\n");
   pthread_exit(NULL);
 }

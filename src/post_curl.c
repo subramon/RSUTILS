@@ -13,15 +13,15 @@ post_curl(
   int status = 0; 
   CURLcode curl_res;
   
-  curl_easy_setopt(ch, CURLOPT_URL, url);
+  (void)curl_easy_setopt(ch, CURLOPT_URL, url);
   if ( ( post_data != NULL ) && ( *post_data != '\0' ) ) {
-    curl_easy_setopt(ch, CURLOPT_POSTFIELDS, post_data);
+    (void)curl_easy_setopt(ch, CURLOPT_POSTFIELDS, post_data);
   }
   // 3. (Optional) Force traditional form POST headers if needed,
   // though CURLOPT_POSTFIELDS adds this header automatically.
   // Users on Stack Overflow note that for custom/raw POST types (like JSON),
   // adding CURLOPT_POST is highly recommended.
-  curl_easy_setopt(ch, CURLOPT_POST, 1L);
+  (void)curl_easy_setopt(ch, CURLOPT_POST, 1L);
 
   // 4. Set up the callbacks to capture the server response text
   // Commented out because assumption is that this has already been done
@@ -30,7 +30,7 @@ post_curl(
 
   curl_res = curl_easy_perform(ch);
   if ( curl_res < 0 ) { go_BYE(-1); }
-  curl_easy_getinfo(ch, CURLINFO_RESPONSE_CODE, ptr_http_code);
+  (void)curl_easy_getinfo(ch, CURLINFO_RESPONSE_CODE, ptr_http_code);
 BYE:
   return status;
 }

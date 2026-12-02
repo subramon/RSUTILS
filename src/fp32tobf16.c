@@ -6,7 +6,7 @@ fp32tobf16(
     float x
     )
 {
-  uint32_t ui32; memcpy(&ui32, &x, sizeof(float));
+  uint32_t ui32; (void)memcpy(&ui32, &x, sizeof(float));
   
   uint32_t sign = ui32 & 0x80000000u;
   sign = sign >> 31;

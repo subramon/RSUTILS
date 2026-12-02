@@ -15,7 +15,7 @@ get_tm_qtype(
   if ( strcmp(fld, "tm_min")  == 0 ) { return I1; }
   if ( strcmp(fld, "tm_sec")  == 0 ) { return I1; }
   if ( strcmp(fld, "tm_yday") == 0 ) { return I2; }
-  fprintf(stderr, "Bad tm fld = %s \n", fld);
+  (void)fprintf(stderr, "Bad tm fld = %s \n", fld);
   return 0; 
 }
 
@@ -28,7 +28,7 @@ t_assign(
   int status = 0;
   if ( dst == NULL ) { go_BYE(-1); }
   if ( src == NULL ) {  go_BYE(-1); }
-  memset(dst, 0, sizeof(struct tm));
+  (void)memset(dst, 0, sizeof(struct tm));
   // dst->tm_sec  = src->tm_sec;
   // dst->tm_min  = src->tm_min;
   dst->tm_hour = src->tm_hour;
@@ -261,7 +261,7 @@ F4_to_F2(
     )
 {
   bfloat16 y = 0;
-  memcpy(&y, ((char *)&x)+2, 2);
+  (void)memcpy(&y, ((char *)&x)+2, 2);
 
   return y;
 }
@@ -272,7 +272,7 @@ F2_to_F4(
     )
 {
   float y = 0;
-  memcpy(((char *)&y)+2, &x, 2);
+  (void)memcpy(((char *)&y)+2, &x, 2);
 
   return y;
 }
@@ -284,7 +284,7 @@ qtypes_as_lua_tbl(
 {
   int status = 0;
   char *out_str  = NULL;  uint32_t out_sz = 0, out_len = 0;
-  char buf[64]; memset(buf, 0, sizeof(buf));
+  char buf[64]; (void)memset(buf, 0, sizeof(buf));
   int nw = snprintf(buf, sizeof(buf), "local qtypes = {}\n");
   if ( ( nw < 0 ) || ( (size_t)nw >= sizeof(buf) ) ) { go_BYE(-1); }
   status = cat_to_buf(&out_str, &out_sz, &out_len, buf, 0); cBYE(status);

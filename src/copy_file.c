@@ -35,7 +35,7 @@ copy_file(
   fp = fopen(x_dst, "w");
   // printf("%s, %s, %s \n", src, dst, x_dst);
   return_if_fopen_failed(fp, x_dst, "w");
-  fwrite(X, nX, 1, fp);
+  (void)fwrite(X, nX, 1, fp);
 BYE:
   fclose_if_non_null(fp);
   free_if_non_null(x_dst);

@@ -34,7 +34,7 @@ get_task_cpu_time(
     ) 
 {
   char fname[200];
-  snprintf(fname, sizeof(fname), "/proc/self/task/%d/stat", (int)tid);
+  (void)snprintf(fname, sizeof(fname), "/proc/self/task/%d/stat", (int)tid);
   FILE *fp = fopen(fname, "r");
   if ( !fp ) return -1;
 
@@ -44,13 +44,13 @@ get_task_cpu_time(
   int ucpu = 0, scpu=0, tot_cpu = 0;
   if ( fscanf(fp, "%*s %*s %*s %*s %*s %*s %*s %*s %*s %*s %*s %*s %*s %d %d",
         &ucpu, &scpu) == 2 ){
-    printf("ucpu=%d, scpu=%d\n", ucpu, scpu);
+    (void)printf("ucpu=%d, scpu=%d\n", ucpu, scpu);
     tot_cpu = ucpu + scpu; 
   }
   else
-    printf("Unable to read stat file\n");
+    (void)printf("Unable to read stat file\n");
 
-  fclose(fp);
+  (void)fclose(fp);
   return tot_cpu;
 }
 
@@ -68,7 +68,7 @@ get_utime_stime_for_tid(
   int status = 0;
   FILE *fp = NULL;
   char fname[63+1]; // hard coded 
-  snprintf(fname, BUFLEN, "/proc/self/task/%d/stat", tid);
+  (void)snprintf(fname, BUFLEN, "/proc/self/task/%d/stat", tid);
   fp = fopen(fname, "r");
   return_if_fopen_failed(fp, fname, "r");
 

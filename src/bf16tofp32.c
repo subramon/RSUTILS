@@ -23,7 +23,7 @@ bf16tofp32(
   ui32 = ui32 | ( sign << 31); 
   ui32 = ui32 | ( exp  << 23); 
   ui32 = ui32 | ( frac << 0); 
-  memcpy(&fval, &ui32, sizeof(uint32_t));
+  (void)memcpy(&fval, &ui32, sizeof(uint32_t));
   
   return fval;
 }

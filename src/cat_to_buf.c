@@ -36,7 +36,7 @@ cat_to_buf(
     if ( buflen != 0 ) { go_BYE(-1); } 
     buf = malloc(MIN_TO_ADD);
     return_if_malloc_failed(buf);
-    memset(buf, 0, MIN_TO_ADD);
+    (void)memset(buf, 0, MIN_TO_ADD);
     bufsz = MIN_TO_ADD;
   }
   else {
@@ -49,9 +49,9 @@ cat_to_buf(
     bufsz = (uint32_t)multiple_n(bufsz, 8);
     char *newbuf = malloc(bufsz);
     return_if_malloc_failed(newbuf);
-    memset(newbuf, 0, bufsz); 
+    (void)memset(newbuf, 0, bufsz); 
     if ( buf != NULL ) { 
-      memcpy(newbuf, buf, buflen); 
+      (void)memcpy(newbuf, buf, buflen); 
       if ( newbuf[bufsz-1] != '\0' ) { go_BYE(-1); }
       if ( newbuf[buflen] != '\0' ) { go_BYE(-1); }
     }
@@ -64,7 +64,7 @@ cat_to_buf(
     WHEREAMI;
   }
 #endif
-  memcpy(buf + buflen, str, l_str_len);
+  (void)memcpy(buf + buflen, str, l_str_len);
   buflen += l_str_len;
 #ifdef DEBUG
   if ( buflen != strlen(buf) ) { 

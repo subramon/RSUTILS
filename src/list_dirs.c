@@ -45,7 +45,7 @@ list_dirs(
         }
       }
       else {
-        printf("Rejecting %s \n", dir_name);
+        (void)printf("Rejecting %s \n", dir_name);
       }
     }
     closedir(d); d = NULL;

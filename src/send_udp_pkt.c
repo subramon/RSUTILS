@@ -77,17 +77,17 @@ send_udp_setup(
   /* gethostbyname: get the server's DNS entry */
   server = gethostbyname(hostname);
   if (server == NULL) {
-    fprintf(stderr,"ERROR, no such host as %s\n", hostname); go_BYE(-1); 
+    (void)fprintf(stderr,"ERROR, no such host as %s\n", hostname); go_BYE(-1); 
   }
 
   /* build the server's Internet address */
-  memset(&serveraddr, 0, sizeof(serveraddr));
+  (void)memset(&serveraddr, 0, sizeof(serveraddr));
   serveraddr.sin_family = AF_INET;
   if ( ( server->h_addr_list[0] == NULL ) ||
        ( (size_t)server->h_length > sizeof(serveraddr.sin_addr.s_addr) ) ) {
     go_BYE(-1);
   }
-  memcpy(&serveraddr.sin_addr.s_addr, server->h_addr_list[0],
+  (void)memcpy(&serveraddr.sin_addr.s_addr, server->h_addr_list[0],
       (size_t)server->h_length);
   serveraddr.sin_port = htons(portno);
 

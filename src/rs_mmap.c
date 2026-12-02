@@ -35,8 +35,8 @@ rs_mmap(
   if ( fd < 0 ) {
     char cwd[MAX_LEN_DIR_NAME+1];
     if ( getcwd(cwd, MAX_LEN_DIR_NAME) == NULL ) { go_BYE(-1); }
-    fprintf(stderr, "Could not open file [%s] \n", file_name); 
-    fprintf(stderr, "Currently in dir    [%s] \n", cwd); 
+    (void)fprintf(stderr, "Could not open file [%s] \n", file_name); 
+    (void)fprintf(stderr, "Currently in dir    [%s] \n", cwd); 
     go_BYE(-1); 
   }
   // henceforth, fd >= 0

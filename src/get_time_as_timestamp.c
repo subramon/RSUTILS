@@ -24,5 +24,5 @@ get_time_as_timestamp(
   time_info = localtime(&raw_time);
 
   // Format the time into the provided buffer
-  strftime(buffer, size, "%Y-%m-%d %H:%M:%S", time_info);
+  (void)strftime(buffer, size, "%Y-%m-%d %H:%M:%S", time_info);
 }

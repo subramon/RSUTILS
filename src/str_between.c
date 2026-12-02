@@ -35,8 +35,8 @@ str_between(
   size_t len = (size_t)(cptr3 - cptr2);
   val = malloc(len+1);
   if ( val == NULL ) { go_BYE(-1); }
-  memset(val, 0,  len+1);
-  memcpy(val, cptr2, len);
+  (void)memset(val, 0,  len+1);
+  (void)memcpy(val, cptr2, len);
   *ptr_val = val;
 BYE:
   return status ;

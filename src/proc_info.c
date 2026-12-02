@@ -40,7 +40,7 @@ proc_info_as_json(
   int nw = 0;
   char *buf = NULL; uint32_t bufsz = 1024; uint32_t buflen = 0;
   buf = malloc(bufsz); return_if_malloc_failed(buf);
-  memset(buf, 0, bufsz);
+  (void)memset(buf, 0, bufsz);
   status = cat_to_buf(&buf, &bufsz, &buflen, "{", 1); cBYE(status);
   nw = snprintf(tmp, sizeof(tmp), " \"utime\" : %lu ", ptr_info->utime);
   if ( ( nw < 0 ) || ( (size_t)nw >= sizeof(tmp) ) ) { go_BYE(-1); }
@@ -88,7 +88,7 @@ get_proc_info_for_tid(
   int status = 0;
   FILE *fp = NULL;
   char fname[63+1]; // hard coded 
-  snprintf(fname, BUFLEN, "/proc/%ld/task/%ld/stat", tid, tid);
+  (void)snprintf(fname, BUFLEN, "/proc/%ld/task/%ld/stat", tid, tid);
   fp = fopen(fname, "r");
   return_if_fopen_failed(fp, fname, "r");
 

@@ -22,17 +22,17 @@ rand_file_name(
   static uint32_t seed = 0;
   static struct drand48_data buffer;
   if (  bufsz < 47 ) { go_BYE(-1); }
-  memset(buf, '\0', bufsz);
+  (void)memset(buf, '\0', bufsz);
   if ( seed == 0 ) { 
     seed = (uint32_t)rdtsc();
     srand48_r(seed, &buffer);
   }
   char ct[32];
-  memset(ct, '\0', 32);
+  (void)memset(ct, '\0', 32);
   for ( int i = 0; i < 4; i++ ) { 
     long int t;
     lrand48_r(&buffer, &t);
-    memcpy(ct+(i*4), &t, 4);
+    (void)memcpy(ct+(i*4), &t, 4);
   }
   int bufidx = 0;
   buf[bufidx++] = '_';

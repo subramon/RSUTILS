@@ -80,7 +80,7 @@ main(
   }
   //-------------------------------------------------
   for ( int lno = 0; !feof(ifp); lno++ ) {
-    memset(line, 0, 64);
+    (void)memset(line, 0, 64);
     char *cptr = fgets(line, 64-1, ifp);
     if ( cptr == NULL ) { break; }
     // skip header line if needed
@@ -90,14 +90,14 @@ main(
         {
           int32_t itemp;
           status = txt_to_I4(line, &itemp); cBYE(status);
-          fwrite(&itemp, sizeof(int32_t), 1, ofp);
+          (void)fwrite(&itemp, sizeof(int32_t), 1, ofp);
         }
         break;
       case F4 :
         {
           float ftemp;
           status = txt_to_F4(line, &ftemp); cBYE(status);
-          fwrite(&ftemp, sizeof(float), 1, ofp);
+          (void)fwrite(&ftemp, sizeof(float), 1, ofp);
         }
         break;
       default :

@@ -55,7 +55,7 @@ webserver(
     status = evhttp_bind_socket(httpd, "127.0.0.1", portu16);
   }
   if ( status < 0 ) {
-    fprintf(stderr, "portu16 %u busy \n", portu16); go_BYE(-1);
+    (void)fprintf(stderr, "portu16 %u busy \n", portu16); go_BYE(-1);
   }
   //---------------------
   web_info->base = base;
@@ -68,7 +68,7 @@ webserver(
 
 
 BYE:
-  fprintf(stdout, "Web Server terminating\n");
+  (void)fprintf(stdout, "Web Server terminating\n");
   pthread_exit(NULL);
 }
 /*

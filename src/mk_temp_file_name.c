@@ -22,7 +22,7 @@ mk_temp_file_name(
   if ( suffix != NULL ) { len += strlen(suffix); }
   len = multiple_n(len, 8);
   char *x = malloc(len); return_if_malloc_failed(x);
-  memset(x, 0, len);
+  (void)memset(x, 0, len);
   const uint64_t stamp = rdtsc();
   const unsigned long tid = (unsigned long)syscall(SYS_gettid);
   int nw = 0;

@@ -26,7 +26,7 @@ mk_single_quoted(
   *optr++ = '\'';
   for (const char *cptr = str; *cptr != '\0'; cptr++) {
     if (*cptr == '\'') {
-      memcpy(optr, "'\\''", 4);
+      (void)memcpy(optr, "'\\''", 4);
       optr += 4;
     }
     else {

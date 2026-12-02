@@ -29,7 +29,7 @@ do_little_work(
   }
   sleep(5);
   int cpu = get_task_cpu_time(tid);
-  printf("Little work: TID=%d CPU=%.4fs\n", tid, 
+  (void)printf("Little work: TID=%d CPU=%.4fs\n", tid, 
       (double)cpu *1.0/sysconf(_SC_CLK_TCK));
   pthread_exit(NULL);
 }
@@ -51,7 +51,7 @@ do_more_work(
   }
 
   int cpu = get_task_cpu_time(tid);
-  printf("More work: TID=%d CPU=%.4fs\n", tid, cpu*1.0/sysconf(_SC_CLK_TCK));
+  (void)printf("More work: TID=%d CPU=%.4fs\n", tid, cpu*1.0/sysconf(_SC_CLK_TCK));
 
   pthread_exit(NULL);
 }

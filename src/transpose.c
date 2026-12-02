@@ -41,7 +41,7 @@ transpose(
     for ( uint32_t c = 0; c < n_cols; c++ ) { 
       char *dst = cols[c] + (r*col_width[c]);
       char *src = out + (r*sum_col_width) + cum_col_offset;
-      memcpy(dst, src, col_width[c]);
+      (void)memcpy(dst, src, col_width[c]);
       cum_col_offset += col_offset[c];
     }
   }

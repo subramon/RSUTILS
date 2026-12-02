@@ -36,7 +36,7 @@ mk_file(
   if ( dir != NULL ) { 
 #define MAX_LEN_DIR_NAME 255
     char cwd[MAX_LEN_DIR_NAME+1];
-    memset(cwd, 0, MAX_LEN_DIR_NAME+1);
+    (void)memset(cwd, 0, MAX_LEN_DIR_NAME+1);
     if ( getcwd(cwd, MAX_LEN_DIR_NAME) == NULL ) { go_BYE(-1); }
     status = chdir(dir);  cBYE(status);
     status = chdir(cwd);  cBYE(status);
@@ -59,14 +59,14 @@ mk_file(
   }
   fd = open(full_name, O_RDWR | O_CREAT | O_TRUNC, (mode_t)0600);
   if (fd == -1) {
-    fprintf(stderr, "Error opening %s file for writing\n", filename);
+    (void)fprintf(stderr, "Error opening %s file for writing\n", filename);
     go_BYE(-1);
   }
   /* Stretch the file size to the size of the (mmapped) array of ints */
   result = lseek(fd, (off_t)filesize - 1, SEEK_SET);
   if (result == (off_t)-1) {
     close(fd);
-    fprintf(stderr, "Error calling lseek() to 'stretch' file [%s]\n", filename);
+    (void)fprintf(stderr, "Error calling lseek() to 'stretch' file [%s]\n", filename);
     go_BYE(-1);
   }
 				      
@@ -82,7 +82,7 @@ mk_file(
   result = write(fd, "", 1);
   close(fd);
   if (result != 1) {
-    fprintf(stderr, "Error writing last byte of file \n");
+    (void)fprintf(stderr, "Error writing last byte of file \n");
     go_BYE(-1);
   }
 BYE:

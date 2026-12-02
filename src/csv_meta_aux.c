@@ -28,7 +28,7 @@ csv_meta_to_json(
   *ptr_buf = NULL;
   char *buf = NULL; uint32_t bufsz = 1024; uint32_t buflen = 0;
   buf = malloc(bufsz); return_if_malloc_failed(buf);
-  memset(buf, 0, bufsz);
+  (void)memset(buf, 0, bufsz);
   const char *preamble = 
     "  <!DOCTYPE html> "
     "<html> "
@@ -61,7 +61,7 @@ csv_meta_to_json(
     status = cat_to_buf(&buf, &bufsz,  &buflen, ptr_M->col_names[i], 0); 
     status = cat_to_buf(&buf, &bufsz,  &buflen, "</td>", 0); cBYE(status);
     //-----------------------------------------------------------
-    char tmp[64]; memset(tmp, 0, sizeof(tmp));
+    char tmp[64]; (void)memset(tmp, 0, sizeof(tmp));
     int nw = 0;
     status = cat_to_buf(&buf, &bufsz,  &buflen, "<td>", 0); cBYE(status);
     nw = snprintf(tmp, sizeof(tmp), "%u", ptr_M->widths[i]);

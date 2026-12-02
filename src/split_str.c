@@ -30,15 +30,15 @@ split_str(
   // Allocate space for output 
   outs = malloc(n_outs * sizeof(char *));
   return_if_malloc_failed(outs);
-  memset(outs, 0,  n_outs * sizeof(char *));
+  (void)memset(outs, 0,  n_outs * sizeof(char *));
 
   lens = malloc(n_outs * sizeof(uint32_t));
   return_if_malloc_failed(lens);
-  memset(lens, 0,  n_outs * sizeof(uint32_t));
+  (void)memset(lens, 0,  n_outs * sizeof(uint32_t));
 
   offs = malloc(n_outs * sizeof(uint32_t));
   return_if_malloc_failed(offs);
-  memset(offs, 0,  n_outs * sizeof(uint32_t));
+  (void)memset(offs, 0,  n_outs * sizeof(uint32_t));
   // strtok does not return a null string for 2nd cell in
   // in_str = "10038493,,1.0,3.0,2019-06-16\n"
   // See Gemini at end 
@@ -66,8 +66,8 @@ split_str(
   }
   for ( uint32_t i = 0; i < n_outs; i++ ) { 
     outs[i] = malloc(lens[i] + 1);
-    memset(outs[i], 0, lens[i] + 1);
-    memcpy(outs[i], in_str+offs[i], lens[i]);
+    (void)memset(outs[i], 0, lens[i] + 1);
+    (void)memcpy(outs[i], in_str+offs[i], lens[i]);
   }
 BYE:
   free_if_non_null(lens);
@@ -94,7 +94,7 @@ split_str_nullc_sep(
 
   outs = malloc(n_outs * sizeof(char *));
   return_if_malloc_failed(outs);
-  memset(outs, 0,  n_outs * sizeof(char *));
+  (void)memset(outs, 0,  n_outs * sizeof(char *));
 
   char * cptr = in_str;
   uint32_t offset = 0;

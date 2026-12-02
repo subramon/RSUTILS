@@ -20,7 +20,7 @@ num_dir_entries(
   struct dirent *dir = NULL;
   d = opendir(dir_name); 
   if ( d == NULL ) { 
-    fprintf(stderr, "Couldn't open the directory [%s]\n", dir_name);
+    (void)fprintf(stderr, "Couldn't open the directory [%s]\n", dir_name);
     go_BYE(-1); 
   }
   int szX = 0;
@@ -45,7 +45,7 @@ ls(
   int status = 0;
   DIR *d = NULL;
   struct dirent *dir = NULL;
-  regex_t regex; memset(&regex, 0, sizeof(regex_t));
+  regex_t regex; (void)memset(&regex, 0, sizeof(regex_t));
   bool is_regex = false;
   int reti;
 
@@ -58,7 +58,7 @@ ls(
     /* Compile regular expression */
     reti = regcomp(&regex, reg_expr, 0);
     if ( reti ) {
-      fprintf(stderr, "Could not compile regex [%s]\n", reg_expr); go_BYE(-1);
+      (void)fprintf(stderr, "Could not compile regex [%s]\n", reg_expr); go_BYE(-1);
     }
     is_regex = true; 
   }
@@ -68,7 +68,7 @@ ls(
   if ( szX == 0 ) { return status; }
   //-- allocate output 
   X = malloc((size_t)szX * sizeof(char *)); // NOTE: over allocation
-  memset(X, 0, (size_t)szX * sizeof(char *));
+  (void)memset(X, 0, (size_t)szX * sizeof(char *));
   // re-read directory
   d = opendir(dir_name);  if ( d == NULL ) { go_BYE(-1); }
   int xidx = 0;
@@ -88,7 +88,7 @@ ls(
       else {
         char msgbuf[128]; 
         regerror(reti, &regex, msgbuf, sizeof(msgbuf));
-        fprintf(stderr, "Regex match failed: %s\n", msgbuf);
+        (void)fprintf(stderr, "Regex match failed: %s\n", msgbuf);
         go_BYE(-1); 
       }
     }

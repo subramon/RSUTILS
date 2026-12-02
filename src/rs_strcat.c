@@ -24,8 +24,8 @@ rs_strcat(
   size_t len = len1+len2+1; // +1 for nullc
   out = malloc(len);
   if ( out == NULL ) { go_BYE(-1); }
-  memcpy(out, in1, len1);
-  memcpy(out + len1, in2, len2 + 1);
+  (void)memcpy(out, in1, len1);
+  (void)memcpy(out + len1, in2, len2 + 1);
   *ptr_out = out;
 BYE:
   return status;

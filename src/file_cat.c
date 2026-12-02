@@ -30,7 +30,7 @@ file_cat(
   return_if_fopen_failed(dfp, dst, "a");
   status = rs_mmap(src, &X, &nX, 0); cBYE(status);
   if ( nX == 0 ) { goto BYE; }
-  fwrite(X, nX, 1, dfp);
+  (void)fwrite(X, nX, 1, dfp);
 
 BYE:
   free_if_non_null(xdst);

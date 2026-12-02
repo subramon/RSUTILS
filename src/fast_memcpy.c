@@ -23,14 +23,14 @@ main(
 
   uint64_t t1 = rdtsc();
   for ( int i = 0; i < 100; i++ ) { 
-    memcpy(X, Y, N * sizeof(int));
+    (void)memcpy(X, Y, N * sizeof(int));
   }
-  printf("memcpy = %lu \n", rdtsc() - t1); 
+  (void)printf("memcpy = %lu \n", rdtsc() - t1); 
 
   t1 = rdtsc();
   for ( int i = 0; i < 20; i++ ) { 
     _intel_fast_memcpy(X, Y, N * sizeof(int));
   }
-  printf("_intel_fast_memcpy = %lu \n", rdtsc() - t1); 
+  (void)printf("_intel_fast_memcpy = %lu \n", rdtsc() - t1); 
 }
 

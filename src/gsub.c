@@ -53,14 +53,14 @@ gsub(
   char* dst = result;
   while ((pos = strstr(src, b)) != NULL) {
     size_t prefix_len = (size_t)(pos - src);
-    memcpy(dst, src, prefix_len);
+    (void)memcpy(dst, src, prefix_len);
     dst += prefix_len;
-    memcpy(dst, c, len_c);
+    (void)memcpy(dst, c, len_c);
     dst += len_c;
     src = pos + len_b;
   }
   // Copy the remainder
-  memcpy(dst, src, strlen(src) + 1);
+  (void)memcpy(dst, src, strlen(src) + 1);
 
   *ptr_result = result; 
 BYE:

@@ -21,21 +21,21 @@ rmtree(
   struct stat stat_path, stat_entry;
   struct dirent *entry = NULL;
 
-  memset(&stat_path, 0, sizeof(struct stat));
-  memset(&stat_entry, 0, sizeof(struct stat));
+  (void)memset(&stat_path, 0, sizeof(struct stat));
+  (void)memset(&stat_entry, 0, sizeof(struct stat));
 
   // stat for the path
-  stat(path, &stat_path);
+  (void)stat(path, &stat_path);
 
   // if path does not exists or is not dir - exit with status -1
   if (S_ISDIR(stat_path.st_mode) == 0) {
-    fprintf(stderr, "%s: %s\n", "Is not directory", path);
+    (void)fprintf(stderr, "%s: %s\n", "Is not directory", path);
     go_BYE(-2);  // This may be an acceptable error 
   }
 
   // if not possible to read the directory for this user
   if ((dir = opendir(path)) == NULL) {
-    fprintf(stderr, "%s: %s\n", "Can`t open directory", path);
+    (void)fprintf(stderr, "%s: %s\n", "Can`t open directory", path);
     go_BYE(-1); 
   }
 
@@ -59,7 +59,7 @@ rmtree(
     if ( ( nw < 0 ) || ( (size_t)nw >= full_path_len ) ) { go_BYE(-1); }
 
     // stat for the entry
-    stat(full_path, &stat_entry);
+    (void)stat(full_path, &stat_entry);
 
     // recursively remove a nested directory
     if (S_ISDIR(stat_entry.st_mode) != 0) {
@@ -72,7 +72,7 @@ rmtree(
       // printf("Removed a file: %s\n", full_path);
     }
     else {
-      printf("Can`t remove a file: %s\n", full_path);
+      (void)printf("Can`t remove a file: %s\n", full_path);
     }
   }
 
@@ -81,7 +81,7 @@ rmtree(
     // printf("Removed a directory: %s\n", path);
   }
   else {
-    printf("Can`t remove a directory: %s\n", path);
+    (void)printf("Can`t remove a directory: %s\n", path);
   }
   status = closedir(dir); cBYE(status);
 BYE:

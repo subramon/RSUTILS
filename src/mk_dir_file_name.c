@@ -23,13 +23,13 @@ mk_dir_file_name(
     len += strlen(d);
   }
   fname = malloc(len); return_if_malloc_failed(fname);
-  memset(fname, 0, len);
+  (void)memset(fname, 0, len);
   if ( ( d != NULL ) && ( *d != '\0' ) ) {
     int nw = snprintf(fname, len, "%s/%s", d, f);
     if ( ( nw < 0 ) || ( (size_t)nw >= len ) ) { go_BYE(-1); }
   }
   else {
-    memcpy(fname, f, strlen(f) + 1);
+    (void)memcpy(fname, f, strlen(f) + 1);
   }
   *ptr_fname = fname;
 BYE:

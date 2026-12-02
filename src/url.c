@@ -101,7 +101,7 @@ url_decode(
   size_t len = strlen(in_str) + 1;
   out_str = malloc(len);
   return_if_malloc_failed(out_str);
-  memset(out_str, '\0', len);
+  (void)memset(out_str, '\0', len);
   pbuf = out_str;
 
   size_t chk_len = 0;
@@ -153,7 +153,7 @@ ext_url_encode(
   status = url_encode(in_str, &out_str); cBYE(status);
   size_t out_len = strlen(out_str);
   if ( out_len >= sz_rslt_buf ) { go_BYE(-1); }
-  memcpy(rslt_buf, out_str, out_len + 1);
+  (void)memcpy(rslt_buf, out_str, out_len + 1);
 BYE:
   free_if_non_null(out_str);
   return status ;
@@ -174,7 +174,7 @@ ext_url_decode(
   status = url_decode(in_str, &out_str); cBYE(status);
   size_t out_len = strlen(out_str);
   if ( out_len >= sz_rslt_buf ) { go_BYE(-1); }
-  memcpy(rslt_buf, out_str, out_len + 1);
+  (void)memcpy(rslt_buf, out_str, out_len + 1);
 BYE:
   free_if_non_null(out_str);
   return status ;

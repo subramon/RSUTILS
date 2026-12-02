@@ -27,7 +27,7 @@ xcurl(
   int status = 0; 
   CURLcode curl_res;
   CURL *ch = NULL; 
-  curl_userdata_t userdata; memset(&userdata, 0, sizeof(userdata));
+  curl_userdata_t userdata; (void)memset(&userdata, 0, sizeof(userdata));
 
   status = setup_curl(&userdata, NULL, &ch);  cBYE(status);
   if ( n_curl_opts > 0 ) { 
@@ -45,7 +45,7 @@ xcurl(
       }
       // TODO P1 Finish other options as well 
       else {
-        fprintf(stderr, "Unknown option/param = %s/%s \n", 
+        (void)fprintf(stderr, "Unknown option/param = %s/%s \n", 
             curl_options[i], curl_params[i]);
       }
     }
@@ -57,17 +57,17 @@ xcurl(
     status = execute_curl(ch, url, ptr_http_code); cBYE(status);
   }
   else {
-    fprintf(stderr, "Unknown method %s \n", method);
+    (void)fprintf(stderr, "Unknown method %s \n", method);
   }
   cBYE(status); 
   if ( userdata.base != NULL ) {
     *ptr_str_response = malloc(userdata.size + 1);
     if ( *ptr_str_response == NULL ) { go_BYE(-1); }
-    memset(*ptr_str_response, 0, userdata.size + 1);
-    memcpy(*ptr_str_response, userdata.base, userdata.size);
+    (void)memset(*ptr_str_response, 0, userdata.size + 1);
+    (void)memcpy(*ptr_str_response, userdata.base, userdata.size);
   }
 
 BYE:
-  shutdown_curl(&userdata, NULL, &ch);
+  (void)shutdown_curl(&userdata, NULL, &ch);
   return status;
 }

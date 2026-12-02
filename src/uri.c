@@ -512,21 +512,21 @@ setbit(mask, n);
 
 uri = uri_http_initializer;
 
-uri_parse(&uri, argv[1], strlen(argv[1]), 0);
+(void)uri_parse(&uri, argv[1], strlen(argv[1]), 0);
 
 dlen = uri_print(dbuf, sizeof dbuf, &uri, mask, sizeof mask, 0);
 
-printf("recomposed: %.*s\n", (int)MIN(dlen, sizeof dbuf), dbuf);
+(void)printf("recomposed: %.*s\n", (int)MIN(dlen, sizeof dbuf), dbuf);
 
 if (argc > 2)
 return 0;
 
-printf("%.*s[%s]\n", (i > 1), "\n", argv[i]);
-printf("scheme: [%.*s]\n", (int)uri.scheme.iov_len, (char *)uri.scheme.iov_base);
-printf("authority: [%.*s]\n", (int)uri.authority.iov_len, (char *)uri.authority.iov_base);
-printf("path: [%.*s]\n", (int)uri.path.iov_len, (char *)uri.path.iov_base);
+(void)printf("%.*s[%s]\n", (i > 1), "\n", argv[i]);
+(void)printf("scheme: [%.*s]\n", (int)uri.scheme.iov_len, (char *)uri.scheme.iov_base);
+(void)printf("authority: [%.*s]\n", (int)uri.authority.iov_len, (char *)uri.authority.iov_base);
+(void)printf("path: [%.*s]\n", (int)uri.path.iov_len, (char *)uri.path.iov_base);
 
-printf("query: [%.*s]", (int)uri.query.iov_len, (char *)uri.query.iov_base);
+(void)printf("query: [%.*s]", (int)uri.query.iov_len, (char *)uri.query.iov_base);
 
 for (s = 0, q = uri_query_initializer; 0 == uri_next_query(&q, uri.query.iov_base, uri.query.iov_len, &s, URI_SKIP_NO_KEY); q = uri_query_initializer) {
 uri_decode_t st = 0;
@@ -541,12 +541,12 @@ while (0 < (n = uri_decode(&buf[len], 1, pos, end - pos, &pos, 0, 0, &st))) {
 len += n;
 }
 
-printf(" [%.*s=(%d)%.*s]", (int)q.key.iov_len, (char *)q.key.iov_base, (int)len, (int)len, buf);
+(void)printf(" [%.*s=(%d)%.*s]", (int)q.key.iov_len, (char *)q.key.iov_base, (int)len, (int)len, buf);
 }
 
-puts("");
+(void)puts("");
 
-printf("fragment: [%.*s]\n", (int)uri.fragment.iov_len, (char *)uri.fragment.iov_base);
+(void)printf("fragment: [%.*s]\n", (int)uri.fragment.iov_len, (char *)uri.fragment.iov_base);
 
 return 0;
 } /* main() */

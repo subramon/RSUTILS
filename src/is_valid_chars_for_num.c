@@ -28,7 +28,7 @@ is_valid_chars_for_num(
   if ( ( X == NULL ) || ( *X == '\0' ) ) { WHEREAMI; return false; }
   for ( const char *cptr = X; *cptr != '\0'; cptr++ ) { 
     if ( !is_valid_char[(uint8_t)*cptr] ) { 
-      fprintf(stderr, "Invalid char [%c] in string [%s] \n", *cptr, X);
+      (void)fprintf(stderr, "Invalid char [%c] in string [%s] \n", *cptr, X);
       return false;
     }
   }

@@ -249,11 +249,11 @@ release_lock64(
         ptr_lock, &l_expected, &l_desired, false, 
         __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
   if ( !rslt ) { 
-    printf("l_lock = %" PRIu64 "\n", l_lock);
-    printf("desired = %" PRIu64 "\n", desired);
-    printf("expected = %" PRIu64 "\n", expected);
-    printf("l_desired = %" PRIu64 "\n", l_desired);
-    printf("l_expected = %" PRIu64 "\n", l_expected);
+    (void)printf("l_lock = %" PRIu64 "\n", l_lock);
+    (void)printf("desired = %" PRIu64 "\n", desired);
+    (void)printf("expected = %" PRIu64 "\n", expected);
+    (void)printf("l_desired = %" PRIu64 "\n", l_desired);
+    (void)printf("l_expected = %" PRIu64 "\n", l_expected);
     go_BYE(-1); 
   }
 BYE:

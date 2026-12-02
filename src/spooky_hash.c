@@ -219,7 +219,7 @@ spooky_shorthash(
 
   if (!ALLOW_UNALIGNED_READS && (u.i & 0x7))
   {
-    memcpy(buf, message, length);
+    (void)memcpy(buf, message, length);
     u.p64 = buf;
   }
 
@@ -331,7 +331,7 @@ spooky_update(
 
   // Is this message fragment too short? If it is, stuff it away.
   if (newLength < SC_BUFSIZE) {
-    memcpy(&((uint8_t *)state->m_data)[state->m_remainder], message, length);
+    (void)memcpy(&((uint8_t *)state->m_data)[state->m_remainder], message, length);
     state->m_length = length + state->m_length;
     state->m_remainder = (uint8_t)newLength;
     return;
@@ -362,7 +362,7 @@ spooky_update(
   // if we've got anything stuffed away, use it now
   if (state->m_remainder) {
     uint8_t prefix = SC_BUFSIZE-state->m_remainder;
-    memcpy(&(((uint8_t *)state->m_data)[state->m_remainder]), message, prefix);
+    (void)memcpy(&(((uint8_t *)state->m_data)[state->m_remainder]), message, prefix);
     u.p64 = state->m_data;
     mix(u.p64, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
     mix(&u.p64[SC_NUMVARS], &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
@@ -384,7 +384,7 @@ spooky_update(
   }
   else {
     while (u.p64 < endp) {
-      memcpy(state->m_data, u.p8, SC_BLOCKSIZE);
+      (void)memcpy(state->m_data, u.p8, SC_BLOCKSIZE);
       mix(state->m_data, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
       u.p64 += SC_NUMVARS;
     }
@@ -392,7 +392,7 @@ spooky_update(
 
   // stuff away the last few bytes
   state->m_remainder = remainder;
-  memcpy(state->m_data, endp, remainder);
+  (void)memcpy(state->m_data, endp, remainder);
 
   // stuff away the variables
   state->m_state[0] = h0;
@@ -449,7 +449,7 @@ void spooky_final
     }
 
   // mix in the last partial block, and the length mod SC_BLOCKSIZE
-  memset(&((uint8_t *)data)[remainder], 0, (SC_BLOCKSIZE-remainder));
+  (void)memset(&((uint8_t *)data)[remainder], 0, (SC_BLOCKSIZE-remainder));
 
   ((uint8_t *)data)[SC_BLOCKSIZE-1] = remainder;
   mix(data, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
@@ -501,7 +501,7 @@ void spooky_hash128
     }
   else {
       while (u.p64 < endp) {
-	  memcpy(buf, u.p64, SC_BLOCKSIZE);
+	  (void)memcpy(buf, u.p64, SC_BLOCKSIZE);
 	  mix(buf, &h0, &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
 	  u.p64 += SC_NUMVARS;
 	}
@@ -509,8 +509,8 @@ void spooky_hash128
 
   // handle the last partial block of SC_BLOCKSIZE bytes
   remainder = (uint8_t)(length - (size_t)((const uint8_t *)endp-(const uint8_t *)message));
-  memcpy(buf, endp, remainder);
-  memset(((uint8_t *)buf)+remainder, 0, SC_BLOCKSIZE-remainder);
+  (void)memcpy(buf, endp, remainder);
+  (void)memset(((uint8_t *)buf)+remainder, 0, SC_BLOCKSIZE-remainder);
   ((uint8_t *)buf)[SC_BLOCKSIZE-1] = (uint8_t)remainder;
   mix(buf, &h0 , &h1, &h2, &h3, &h4, &h5, &h6, &h7, &h8, &h9, &h10, &h11);
 

@@ -19,11 +19,11 @@ I4_to_TM1(
   // Convert seconds to struct tm (local time)
   time_struct = localtime(&seconds);
   if (time_struct == NULL) {
-    fprintf(stderr, "Error converting time.\n");
+    (void)fprintf(stderr, "Error converting time.\n");
     go_BYE(-1); 
   }
 
-  memset(out, 0, sizeof(tm_t));
+  (void)memset(out, 0, sizeof(tm_t));
   out->tm_year = (int16_t)time_struct->tm_year;
   out->tm_mon  = (int8_t)time_struct->tm_mon;
   out->tm_mday  = (int8_t)time_struct->tm_mday;

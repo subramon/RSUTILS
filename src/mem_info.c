@@ -40,10 +40,10 @@ static size_t getCurrentRSS(void) {
   if ((fp = fopen("/proc/self/statm", "r")) == NULL)
     return (size_t)0L; /* Can't open? */
   if (fscanf(fp, "%*s%ld", &rss) != 1) {
-    fclose(fp);
+    (void)fclose(fp);
     return (size_t)0L; /* Can't read? */
   }
-  fclose(fp);
+  (void)fclose(fp);
   return (size_t)rss * (size_t)sysconf(_SC_PAGESIZE);
 }
 

@@ -18,7 +18,7 @@ shutdown_curl(
     if ( ptr_userdata != NULL ) { 
       curl_userdata_t *U = (curl_userdata_t *)ptr_userdata;
       free_if_non_null(U->base);
-      memset(U, 0, sizeof(curl_userdata_t));
+      (void)memset(U, 0, sizeof(curl_userdata_t));
     }
     ptr_userdata = NULL;
   }

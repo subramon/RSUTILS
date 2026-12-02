@@ -18,7 +18,7 @@ file_as_str(
   status = rs_mmap(infile, &X, &nX, 0); cBYE(status);
   Y = malloc(nX+1);
   return_if_malloc_failed(Y);
-  memcpy(Y, X, nX);
+  (void)memcpy(Y, X, nX);
   *ptr_len = nX;
   *ptr_str = Y;
   Y[nX] = '\0';

@@ -23,7 +23,7 @@ sql_quote(
   }
   size_t out_len = in_len + num_sq + 1; 
   out_str = malloc(out_len * sizeof(char));
-  memset(out_str, 0, out_len);
+  (void)memset(out_str, 0, out_len);
   
   char *out_ptr = out_str;
   for ( const char *cptr = in_str; *cptr != '\0'; cptr++ ) { 
@@ -45,8 +45,8 @@ main()
   const char *X = "abc'def'g";
   char *Y = NULL;
   status =  sql_quote(X, &Y); cBYE(status);
-  printf("X = %s \n", X);
-  printf("Y = %s \n", Y);
+  (void)printf("X = %s \n", X);
+  (void)printf("Y = %s \n", Y);
 BYE:
   free_if_non_null(Y);
   return status;
