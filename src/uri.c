@@ -75,7 +75,7 @@ const struct uri_query uri_query_initializer = {
 static const unsigned char *uri_scheme_next_invalid(const unsigned char *pos, const unsigned char *end) {
 /* RFC 3986 Sec 3.1. */
 while (pos < end && (isalnum(*pos) || *pos == '+' || *pos == '-' || *pos == '.'))
-pos++;
+{pos++;}
 
 return pos;
 } /* uri_scheme_next_invalid() */
@@ -84,7 +84,7 @@ return pos;
 static const unsigned char *uri_authority_next_invalid(const unsigned char *pos, const unsigned char *end) {
 /* RFC 3986 Sec 3.2. */
 while (pos < end && *pos != '/' && *pos != '?' && *pos != '#')
-pos++;
+{pos++;}
 
 return pos;
 } /* uri_authority_next_invalid() */
@@ -93,7 +93,7 @@ return pos;
 static const unsigned char *uri_path_next_invalid(const unsigned char *pos, const unsigned char *end) {
 /* RFC 3986 Sec 3.3. */
 while (pos < end && *pos != '?' && *pos != '#')
-pos++;
+{pos++;}
 
 return pos;
 } /* uri_path_next_invalid() */
@@ -102,7 +102,7 @@ return pos;
 static const unsigned char *uri_query_next_invalid(const unsigned char *pos, const unsigned char *end) {
 /* RFC 3986 Sec 3.4. */
 while (pos < end && *pos != '#')
-pos++;
+{pos++;}
 
 return pos;
 } /* uri_query_next_invalid() */
@@ -111,7 +111,7 @@ return pos;
 static const unsigned char *uri_fragment_next_invalid(const unsigned char *pos, const unsigned char *end) {
 /* RFC 3986 Sec 3.5. */
 while (pos < end)
-pos++;
+{pos++;}
 
 return pos;
 } /* uri_fragment_next_invalid() */
@@ -134,7 +134,7 @@ src.pos = src.nxt + 1; /* Skip ':' */
 }
 
 if (src.pos >= src.end)
-return 0;
+{return 0;}
 
 /* Find authority. */
 if (&src.pos[1] < src.end && src.pos[0] == '/' && src.pos[1] == '/') {
@@ -194,7 +194,7 @@ src.end = src.pos + slen;
 
 /* Find the end of either the userinfo or host:port. */
 for (src.nxt = src.pos; src.nxt < src.end && *src.nxt != '@'; src.nxt++)
-;;
+{;};
 
 if (src.nxt < src.end) {
 auth->userinfo.iov_base = (void *)src.pos;
@@ -203,18 +203,18 @@ auth->userinfo.iov_len = src.nxt - src.pos;
 src.pos = src.nxt + 1; /* Skip '@' */
 
 if (src.pos >= src.end)
-return 0; /* Nothing left. */
+{return 0;} /* Nothing left. */
 }
 
 /* Find any port delimiter. */
 for (src.nxt = src.end - 1; src.nxt >= src.pos && *src.nxt != ':'; src.nxt--)
-;;
+{;};
 
 if (src.nxt >= src.pos) {
 auth->port.iov_base = (void *)src.nxt + 1;
 auth->port.iov_len = src.end - src.nxt;
 } else
-src.nxt = src.end;
+{src.nxt = src.end;}
 
 auth->host.iov_base = (void *)src.pos;
 auth->host.iov_len = src.nxt - src.pos;
@@ -233,22 +233,22 @@ src.end = (unsigned char *)str + slen;
 
 next:
 if (src.pos >= src.end)
-return URI_ENOMORE;
+{return URI_ENOMORE;}
 
 /* Find '=' or '&'. */
 for (src.nxt = src.pos; src.nxt < src.end && *src.nxt != '=' && *src.nxt != '&'; src.nxt++)
-;;
+{;};
 
 key.iov_base = (void *)src.pos;
 key.iov_len = src.nxt - src.pos;
 src.pos = src.nxt + 1; /* Skip '=' or '&' */
 
 if (src.nxt >= src.end || *src.nxt == '&')
-goto done;
+{goto done;}
 
 /* Find '&'. */
 for (src.nxt = src.pos; src.nxt < src.end && *src.nxt != '&'; src.nxt++)
-;;
+{;};
 
 value.iov_base = (void *)src.pos;
 value.iov_len = src.nxt - src.pos;
@@ -259,13 +259,13 @@ done:
 
 if ((key.iov_len == 0 && (flags & URI_SKIP_NO_KEY))
 || (value.iov_len == 0 && (flags & URI_SKIP_NO_VALUE)))
-goto next;
+{goto next;}
 
 if (key.iov_base != 0)
-q->key = key;
+{q->key = key;}
 
 if (value.iov_base != 0)
-q->value = value;
+{q->value = value;}
 
 return 0;
 } /* uri_next_query() */
@@ -305,10 +305,10 @@ static inline int uri_decode_putc(unsigned long *chars, int *nchars, unsigned ch
 unsigned char hi, lo;
 
 if (!(*state & URI_DECODE_ESCAPED) && ch != '%')
-return ch;
+{return ch;}
 
 if ((*state & URI_DECODE_ESCAPED) && BASE16_VALUE_INVALID == base16_value[ch])
-return URI_DECODE_PUTC_INVALID;
+{return URI_DECODE_PUTC_INVALID;}
 
 *chars = (*chars << CHAR_BIT) | (0xff & ch);
 
@@ -354,7 +354,7 @@ dst.end = buf + blen;
 
 for (; src.pos < src.end && dst.pos < dst.end; src.pos++) {
 if (nstop && memchr(stop, *src.pos, nstop))
-break;
+{break;}
 
 switch (ch = uri_decode_putc(&chars, &nchars, *src.pos, state)) {
 case URI_DECODE_PUTC_INVALID:
@@ -387,28 +387,28 @@ unsigned n = 0;
 
 for (; 0 == uri_next_query(&q, u->query.iov_base, u->query.iov_len, &s, flags); i++, q = uri_query_initializer) {
 if (msiz >= howmany(i + 1, CHAR_BIT) && isset(mask, i))
-continue;
+{continue;}
 
 if (n++ > 0) {
 if (dst.pos < dst.end)
-*dst.pos = '&';
+{*dst.pos = '&';}
 
 dst.pos++;
 }
 
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, q.key.iov_base, MIN((size_t)(dst.end - dst.pos), q.key.iov_len));
+{(void)memcpy(dst.pos, q.key.iov_base, MIN((size_t)(dst.end - dst.pos), q.key.iov_len));}
 
 dst.pos += q.key.iov_len;
 
 if (URI_PART_ISDECLARED(&q, value)) {
 if (dst.pos < dst.end)
-*dst.pos = '=';
+{*dst.pos = '=';}
 
 dst.pos++;
 
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, q.value.iov_base, MIN((size_t)(dst.end - dst.pos), q.value.iov_len));
+{(void)memcpy(dst.pos, q.value.iov_base, MIN((size_t)(dst.end - dst.pos), q.value.iov_len));}
 
 dst.pos += q.value.iov_len;
 }
@@ -424,43 +424,43 @@ struct { unsigned char *pos, *end; } dst
 
 if (!URI_PART_ISEMPTY(u, scheme)) {
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, u->scheme.iov_base, MIN((size_t)(dst.end - dst.pos), u->scheme.iov_len));
+{(void)memcpy(dst.pos, u->scheme.iov_base, MIN((size_t)(dst.end - dst.pos), u->scheme.iov_len));}
 
 dst.pos += u->scheme.iov_len;
 
 if (dst.pos < dst.end)
-*dst.pos = ':';
+{*dst.pos = ':';}
 
 dst.pos++;
 
 if (dst.pos < dst.end)
-*dst.pos = '/';
+{*dst.pos = '/';}
 
 dst.pos++;
 
 if (dst.pos < dst.end)
-*dst.pos = '/';
+{*dst.pos = '/';}
 
 dst.pos++;
 }
 
 if (!URI_PART_ISEMPTY(u, authority)) {
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, u->authority.iov_base, MIN((size_t)(dst.end - dst.pos), u->authority.iov_len));
+{(void)memcpy(dst.pos, u->authority.iov_base, MIN((size_t)(dst.end - dst.pos), u->authority.iov_len));}
 
 dst.pos += u->authority.iov_len;
 }
 
 if (!URI_PART_ISEMPTY(u, path)) {
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, u->path.iov_base, MIN((size_t)(dst.end - dst.pos), u->path.iov_len));
+{(void)memcpy(dst.pos, u->path.iov_base, MIN((size_t)(dst.end - dst.pos), u->path.iov_len));}
 
 dst.pos += u->path.iov_len;
 }
 
 if (URI_PART_ISDECLARED(u, query) || !URI_PART_ISEMPTY(u, query)) {
 if (dst.pos < dst.end)
-*dst.pos = '?';
+{*dst.pos = '?';}
 
 dst.pos++;
 
@@ -469,12 +469,12 @@ dst.pos += uri_print_query(dst.pos, (dst.pos < dst.end)? dst.end - dst.pos : 0, 
 
 if (URI_PART_ISDECLARED(u, fragment) || !URI_PART_ISEMPTY(u, fragment)) {
 if (dst.pos < dst.end)
-*dst.pos = '#';
+{*dst.pos = '#';}
 
 dst.pos++;
 
 if (dst.pos < dst.end)
-(void)memcpy(dst.pos, u->fragment.iov_base, MIN((size_t)(dst.end - dst.pos), u->fragment.iov_len));
+{(void)memcpy(dst.pos, u->fragment.iov_base, MIN((size_t)(dst.end - dst.pos), u->fragment.iov_len));}
 
 dst.pos += u->fragment.iov_len;
 }
@@ -501,12 +501,12 @@ unsigned char mask[16] = { 0 };
 size_t dlen;
 
 if (argc < 2)
-return 0;
+{return 0;}
 
 for (n = 0, i = 2; i < argc; i++) {
 for (j = 0; argv[i][j] != '\0' && n < sizeof mask * CHAR_BIT; j++, n++) {
 if ('1' == argv[i][j])
-setbit(mask, n);
+{setbit(mask, n);}
 }
 }
 
@@ -519,7 +519,7 @@ dlen = uri_print(dbuf, sizeof dbuf, &uri, mask, sizeof mask, 0);
 (void)printf("recomposed: %.*s\n", (int)MIN(dlen, sizeof dbuf), dbuf);
 
 if (argc > 2)
-return 0;
+{return 0;}
 
 (void)printf("%.*s[%s]\n", (i > 1), "\n", argv[i]);
 (void)printf("scheme: [%.*s]\n", (int)uri.scheme.iov_len, (char *)uri.scheme.iov_base);
