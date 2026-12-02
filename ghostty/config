@@ -1,0 +1,23 @@
+# ghostty's default term is xterm-ghostty which some systems don't recognize
+# you can fix by using xterm-256color, enabling `shell-integration-features = ssh-env,ssh-terminfo`
+# or running `infocmp -x xterm-ghostty | ssh user@host tic -x -` on the remote machine
+term = xterm-256color
+theme = TokyoNight Night
+clipboard-write = allow
+clipboard-read = allow
+
+# Font settings
+# font-family = "JetBrains Mono"
+font-family = "IBM Plex Mono Bold"
+font-size = 20
+
+# Initial window dimensions (in columns and rows)
+window-width = 80
+window-height = 80
+
+theme = Homebrew
+
+# On macOS, you can slightly increase the overall weight/thickness of the font to improve readability:
+font-thicken = true
+font-thicken-strength = 200
+
