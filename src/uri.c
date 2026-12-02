@@ -359,10 +359,12 @@ if (nstop && memchr(stop, *src.pos, nstop))
 switch (ch = uri_decode_putc(&chars, &nchars, *src.pos, state)) {
 case URI_DECODE_PUTC_INVALID:
 goto finish;
+/* no fallthrough: previous clause exits via goto finish */
 case URI_DECODE_PUTC_NEEDMORE:
 break;
 default:
 *(dst.pos++) = ch;
+  break;
 }
 }
 
