@@ -1,3 +1,5 @@
+#ifndef __F4_TO_TXT_H
+#define __F4_TO_TXT_H
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -14,3 +16,4 @@ F4_to_txt(
     size_t nX
     );
   
+#endif // __F4_TO_TXT_H

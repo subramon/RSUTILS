@@ -1,3 +1,5 @@
+#ifndef __Q_COMMON_H
+#define __Q_COMMON_H
 //START_FOR_CDEF
 extern void *malloc(size_t);
 extern void free (void *);
@@ -16,3 +18,4 @@ typedef struct tm {
   const char *__tm_zone;	/* Timezone abbreviation.  */
 } TM ; // NOTE: I gave a name TM to the struct tm because LuaFFI complained
 //STOP_FOR_CDEF
+#endif // __Q_COMMON_H

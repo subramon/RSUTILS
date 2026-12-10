@@ -1,3 +1,5 @@
+#ifndef __TXT_TO_F8_H
+#define __TXT_TO_F8_H
 #include <float.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -12,3 +14,4 @@ txt_to_F8(
       double *ptr_out
       );
 
+#endif // __TXT_TO_F8_H

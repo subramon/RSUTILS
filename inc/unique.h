@@ -1,3 +1,5 @@
+#ifndef __UNIQUE_H
+#define __UNIQUE_H
 extern int 
 num_unique(
     const char * constvals,  // [n] 
@@ -21,3 +23,4 @@ num_unique_saturated(
     uint32_t max_n_uq,
     uint32_t * restrict ptr_n_uq
     );
+#endif // __UNIQUE_H

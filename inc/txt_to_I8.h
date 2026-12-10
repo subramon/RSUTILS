@@ -1,3 +1,5 @@
+#ifndef __TXT_TO_I8_H
+#define __TXT_TO_I8_H
 #include <errno.h>
 #include <stdbool.h>
 #include <stdint.h>
@@ -12,3 +14,4 @@ txt_to_I8(
       int64_t *ptr_out
       );
 
+#endif // __TXT_TO_I8_H

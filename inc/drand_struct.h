@@ -1,3 +1,5 @@
+#ifndef __DRAND_STRUCT_H
+#define __DRAND_STRUCT_H
 //START_FOR_CDEF
 struct drand48_data {
   unsigned short int __x[3];	/* Current state.  */
@@ -8,3 +10,4 @@ struct drand48_data {
                                                    formula.  */
 } _drand48_data;
 //STOP_FOR_CDEF
+#endif // __DRAND_STRUCT_H

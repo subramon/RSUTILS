@@ -1,3 +1,5 @@
+#ifndef __TASK_CPU_TIME_H
+#define __TASK_CPU_TIME_H
 #include <stdint.h>
 extern pid_t 
 get_task_id(
@@ -13,3 +15,4 @@ get_utime_stime_for_tid(
     uint64_t *ptr_utime,
     uint64_t *ptr_stime
     ) ;
+#endif // __TASK_CPU_TIME_H

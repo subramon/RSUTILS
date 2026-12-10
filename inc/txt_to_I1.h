@@ -1,3 +1,5 @@
+#ifndef __TXT_TO_I1_H
+#define __TXT_TO_I1_H
 #include <errno.h>
 #include <limits.h>
 #include <stdbool.h>
@@ -13,3 +15,4 @@ txt_to_I1(
       int8_t *ptr_out
       );
 
+#endif // __TXT_TO_I1_H

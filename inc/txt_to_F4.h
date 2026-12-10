@@ -1,3 +1,5 @@
+#ifndef __TXT_TO_F4_H
+#define __TXT_TO_F4_H
 #include <errno.h>
 #include <float.h>
 #include <stdbool.h>
@@ -13,3 +15,4 @@ txt_to_F4(
       float *ptr_out
       );
 
+#endif // __TXT_TO_F4_H

@@ -1,3 +1,5 @@
+#ifndef __BIN_SEARCH_UI4_H
+#define __BIN_SEARCH_UI4_H
 extern int
 bin_search_UI4(
     const uint32_t * const X,
@@ -6,3 +8,4 @@ bin_search_UI4(
     bool *ptr_found,
     uint32_t *ptr_pos
     );
+#endif // __BIN_SEARCH_UI4_H

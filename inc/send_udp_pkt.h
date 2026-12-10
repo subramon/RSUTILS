@@ -1,3 +1,5 @@
+#ifndef __SEND_UDP_PKT_H
+#define __SEND_UDP_PKT_H
 extern int 
 send_udp_pkt(
     const char * const hostname, 
@@ -12,3 +14,4 @@ send_udp_setup(
     int *ptr_sockfd,
     struct sockaddr_in *ptr_serveraddr
     );
+#endif // __SEND_UDP_PKT_H

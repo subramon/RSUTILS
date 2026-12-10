@@ -1,3 +1,5 @@
+#ifndef __I2_TO_TXT_H
+#define __I2_TO_TXT_H
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -14,3 +16,4 @@ I2_to_txt(
     size_t nX
     );
   
+#endif // __I2_TO_TXT_H

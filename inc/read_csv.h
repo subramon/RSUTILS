@@ -1,3 +1,5 @@
+#ifndef __READ_CSV_H
+#define __READ_CSV_H
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -25,3 +27,4 @@ read_csv(
     bool is_hdr
     );
 //STOP_FOR_CDEF
+#endif // __READ_CSV_H

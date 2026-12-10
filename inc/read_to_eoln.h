@@ -1,3 +1,5 @@
+#ifndef __READ_TO_EOLN_H
+#define __READ_TO_EOLN_H
 extern int
 read_to_eoln(
     const char * const inbuf,
@@ -6,3 +8,4 @@ read_to_eoln(
     size_t outbuf_sz,
     size_t *ptr_outbuf_len
     );
+#endif // __READ_TO_EOLN_H

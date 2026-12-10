@@ -1,3 +1,5 @@
+#ifndef __URL_H
+#define __URL_H
 extern char 
 from_hex(
     char ch
@@ -28,3 +30,4 @@ ext_url_decode(
     char *rslt_buf,
     size_t sz_rslt_buf
     );
+#endif // __URL_H

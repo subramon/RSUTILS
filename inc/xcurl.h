@@ -1,3 +1,5 @@
+#ifndef __XCURL_H
+#define __XCURL_H
 extern int
 xcurl(
     const char * const url,
@@ -9,3 +11,4 @@ xcurl(
     long *ptr_http_code,
     char **ptr_str_response
     );
+#endif // __XCURL_H

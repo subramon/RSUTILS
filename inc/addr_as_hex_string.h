@@ -1,3 +1,5 @@
+#ifndef __ADDR_AS_HEX_STRING_H
+#define __ADDR_AS_HEX_STRING_H
 
 
 
@@ -18,3 +20,4 @@ extern uint64_t
 hex_string_as_addr(
     const char * const str
     );
+#endif // __ADDR_AS_HEX_STRING_H

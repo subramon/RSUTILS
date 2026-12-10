@@ -1,3 +1,5 @@
+#ifndef __LINE_FINDER_H
+#define __LINE_FINDER_H
 extern int
 line_finder(
     const char * const X, // [nX] input 
@@ -10,3 +12,4 @@ line_finder(
     char **cells, // [ncol][max_width[i]] can be null
     uint32_t *ptr_eoln_idx
     );
+#endif // __LINE_FINDER_H

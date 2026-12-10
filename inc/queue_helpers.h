@@ -1,3 +1,5 @@
+#ifndef __QUEUE_HELPERS_H
+#define __QUEUE_HELPERS_H
 extern int
 mark_write_done(
     int *ptr_q_loc
@@ -70,3 +72,4 @@ extern int
 unlock64(
     _Atomic uint64_t *ptr_lock
     );
+#endif // __QUEUE_HELPERS_H

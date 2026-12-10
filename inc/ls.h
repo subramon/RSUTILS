@@ -1,3 +1,5 @@
+#ifndef __LS_H
+#define __LS_H
 extern int
 ls(
     const char * const dir_name,
@@ -7,3 +9,4 @@ ls(
     char ***ptr_X,
     uint32_t *ptr_nX
   );
+#endif // __LS_H

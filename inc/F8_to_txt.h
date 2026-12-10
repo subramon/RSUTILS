@@ -1,3 +1,5 @@
+#ifndef __F8_TO_TXT_H
+#define __F8_TO_TXT_H
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -14,3 +16,4 @@ F8_to_txt(
     size_t nX
     );
   
+#endif // __F8_TO_TXT_H

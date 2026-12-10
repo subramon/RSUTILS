@@ -1,3 +1,5 @@
+#ifndef __MK_TEMP_COPY_H
+#define __MK_TEMP_COPY_H
 extern int
 mk_temp_copy( 
     const char *infile,
@@ -5,3 +7,4 @@ mk_temp_copy(
     const char * const suffix,
     char **ptr_outfile
     );
+#endif // __MK_TEMP_COPY_H

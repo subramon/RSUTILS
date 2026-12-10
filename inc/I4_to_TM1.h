@@ -1,3 +1,5 @@
+#ifndef __I4_TO_TM1_H
+#define __I4_TO_TM1_H
 #include "qtypes.h"
 extern int 
 I4_to_TM1(
@@ -5,3 +7,4 @@ I4_to_TM1(
     bool get_all,
     tm_t *out
     );
+#endif // __I4_TO_TM1_H

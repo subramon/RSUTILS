@@ -1,3 +1,5 @@
+#ifndef __SPLIT_STR_H
+#define __SPLIT_STR_H
 extern int
 split_str(
     const char * const in_str,
@@ -12,3 +14,4 @@ split_str_nullc_sep(
     uint32_t n_outs, // INPUT 
     char ***ptr_outs // [n_outs] OUTPUT 
     );
+#endif // __SPLIT_STR_H

@@ -1,3 +1,5 @@
+#ifndef __TXT_TO_I4_H
+#define __TXT_TO_I4_H
 #include <errno.h>
 #include <limits.h>
 #include <stdbool.h>
@@ -13,3 +15,4 @@ txt_to_I4(
       int32_t *ptr_out
       );
 
+#endif // __TXT_TO_I4_H
